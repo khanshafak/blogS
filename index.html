@@ -4,276 +4,247 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Petal Logic | Decision Trees</title>
+<title>Bloom & Binary 🌷 | Logistic Regression</title>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#fffaf4;--pink:#f4dfe7;--rose:#b46c87;--sage:#e3eddf;--green:#52745c;--ink:#37342f;--muted:#817970;--white:#fffefa}
+:root{--bg:#fffaf5;--pink:#f4dce5;--rose:#b96783;--sage:#e4eddf;--green:#526e59;--ink:#39342f;--muted:#817970;--white:#fffefa}
 *{box-sizing:border-box;scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.8 'DM Sans',sans-serif;overflow-x:hidden}
-header{position:sticky;top:0;z-index:5;background:#fffaf4ed;backdrop-filter:blur(10px);border-bottom:1px solid #eee3da;padding:13px 6%;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.brand{font:25px 'Playfair Display',serif}.brand span{color:var(--rose)}
-nav{display:flex;gap:14px;flex-wrap:wrap}nav a{font-size:12px;color:var(--ink);text-decoration:none}
+header{position:sticky;top:0;z-index:5;background:#fffaf4ed;backdrop-filter:blur(10px);padding:14px 6%;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-bottom:1px solid #eee2da}
+.brand{font:24px 'Playfair Display',serif}.brand span{color:var(--rose)}
+nav{display:flex;gap:14px;flex-wrap:wrap}
+nav a{font-size:12px;text-decoration:none;color:var(--ink)}
 nav a:hover{color:var(--rose)}
 main{max-width:1000px;margin:auto;padding:25px 18px}
-.hero{padding:clamp(25px,6vw,55px);border-radius:25px;border:1px solid #eaded5;background:linear-gradient(125deg,#f4dfe7,#fff0dc,#e3eddf);display:grid;grid-template-columns:1.4fr .6fr;align-items:center;gap:20px}
+.hero{background:linear-gradient(125deg,#f5dfe6,#fff0dc,#e4eddf);padding:clamp(25px,6vw,55px);border-radius:25px;display:grid;grid-template-columns:1.4fr .6fr;align-items:center;gap:15px;border:1px solid #eadbd5}
 .kicker{font-size:11px;letter-spacing:2px;color:var(--green)}
-h1{font:clamp(43px,7vw,70px)/1.08 'Playfair Display',serif;letter-spacing:-2px;margin:15px 0}
+h1{font:clamp(43px,7vw,70px)/1.08 'Playfair Display',serif;letter-spacing:-2px;margin:16px 0}
 h1 em{font-style:normal;color:var(--rose)}
-h2{font:27px 'Playfair Display',serif;margin:0}h3{font-size:16px;margin-bottom:4px}
+h2{font:27px 'Playfair Display',serif;margin:0}
+h3{font-size:16px;margin-bottom:4px}
 p{color:#655e58}
-.doodle{text-align:center;font-size:67px}.doodle small{display:block;font:20px 'Patrick Hand',cursive;color:var(--green)}
-.btn{border:0;border-radius:25px;padding:10px 17px;background:var(--green);color:white;text-decoration:none;font:13px 'DM Sans',sans-serif;cursor:pointer;display:inline-block}
-.chips{display:flex;gap:9px;overflow:auto;padding:18px 0}.chips a{white-space:nowrap;background:white;border:1px solid #eee3da;border-radius:22px;padding:7px 13px;text-decoration:none;color:var(--ink);font-size:12px}
-.card{background:var(--white);border:1px solid #eee3da;border-radius:20px;padding:24px;margin-bottom:17px;box-shadow:0 7px 22px #59483e08;scroll-margin-top:90px}
-.heading{display:flex;align-items:center;gap:11px;margin-bottom:8px}.num{background:var(--pink);color:#914e69;padding:5px 10px;border-radius:10px;font-size:12px}
-.split{display:grid;grid-template-columns:1fr 1fr;gap:12px}.note{padding:15px;background:var(--sage);border-radius:14px}.note.pink{background:#fae8ed}
-.formula{text-align:center;background:#f8e8ed;border-radius:14px;padding:18px;font:29px 'Playfair Display',serif;margin:15px 0}
+.hero p{font-size:16px}
+.doodle{text-align:center;font-size:67px}
+.doodle small{display:block;font:20px 'Patrick Hand',cursive;color:var(--green)}
+.btn{display:inline-block;border:0;border-radius:24px;padding:10px 17px;background:var(--green);color:white;text-decoration:none;font:13px 'DM Sans',sans-serif;cursor:pointer}
+.chips{display:flex;gap:9px;overflow:auto;padding:18px 0}
+.chips a{white-space:nowrap;border:1px solid #eee2da;background:white;border-radius:22px;padding:7px 13px;text-decoration:none;color:var(--ink);font-size:12px}
+.card{background:var(--white);border:1px solid #eee3dc;border-radius:20px;padding:24px;margin-bottom:17px;box-shadow:0 7px 22px #56443d08;scroll-margin-top:90px}
+.heading{display:flex;align-items:center;gap:11px;margin-bottom:8px}
+.num{background:var(--pink);color:#914f68;padding:5px 10px;border-radius:10px;font-size:12px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.note{background:var(--sage);border-radius:14px;padding:15px}
+.note.pink{background:#fae8ed}
+.formula{background:#f8e8ec;padding:19px;border-radius:14px;text-align:center;font:30px 'Playfair Display',serif;margin:15px 0}
 .formula small{display:block;font:12px 'DM Sans',sans-serif;color:var(--muted)}
 .hand{font:21px 'Patrick Hand',cursive;color:var(--rose)}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.stat{text-align:center;padding:13px 4px;background:#f8e8ed;border-radius:13px}.stat strong{display:block;font:28px 'Playfair Display',serif;color:var(--rose)}.stat span{font-size:12px}
-.tree{display:flex;flex-direction:column;align-items:center;gap:10px;padding:20px 0}
-.node{max-width:100%;min-width:210px;text-align:center;border:2px solid #d8e3d3;background:var(--sage);border-radius:14px;padding:10px 15px;transition:.35s}
-.node.active{border-color:var(--rose);background:var(--pink);box-shadow:0 0 0 5px #f4dfe777;transform:scale(1.04)}
-.node small{display:block;color:var(--muted);font-size:11px}
-.branch{display:flex;align-items:flex-start;justify-content:center;gap:22px;width:100%;position:relative}
-.branch .node{min-width:0;width:45%;max-width:240px}
-.arrow{font-size:12px;color:var(--green);font-weight:bold}
-#status{background:#fff0dc;border-radius:12px;padding:13px;text-align:center}
-.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-select,input[type=range]{accent-color:var(--rose)}
-label{display:block;font-size:13px;font-weight:bold;margin:12px 0 3px}
-canvas{display:block;width:100%;height:280px;border:1px solid #eee3da;border-radius:13px;background:white}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.stat{text-align:center;background:#f8e8ec;border-radius:13px;padding:13px 4px}
+.stat strong{display:block;font:28px 'Playfair Display',serif;color:var(--rose)}
+.stat span{font-size:12px}
+canvas{display:block;width:100%;height:290px;border:1px solid #eee3dc;background:white;border-radius:13px}
+label{display:block;margin:12px 0 3px;font-size:13px;font-weight:bold}
+input[type=range]{width:100%;accent-color:var(--rose)}
+.result{display:flex;justify-content:space-between;gap:10px;align-items:center;background:var(--sage);border-radius:13px;padding:13px 16px}
+.result strong{font:25px 'Playfair Display',serif;color:var(--green)}
 pre{white-space:pre;overflow-x:auto;background:#292f2d;color:#f8f0e9;padding:18px;border-radius:14px;font:12px/1.8 monospace}
+button{cursor:pointer}
 .codehead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .small{font-size:12px;color:var(--muted)}
-.final{text-align:center;padding:35px 20px;border:1px dashed #d7a6b5;border-radius:22px;background:linear-gradient(120deg,#f4dfe7,#fff0dc,#e3eddf)}
+.final{text-align:center;padding:35px 20px;background:linear-gradient(120deg,#f5dfe6,#fff0dc,#e4eddf);border-radius:22px;border:1px dashed #d8a5b4}
 .quote{font:clamp(26px,4vw,38px)/1.4 'Patrick Hand',cursive;color:#9c5b73}
-footer{text-align:center;padding:23px;font:19px 'Patrick Hand',cursive;color:var(--muted)}
+footer{text-align:center;padding:24px;font:19px 'Patrick Hand',cursive;color:var(--muted)}
 .petal{position:fixed;top:-35px;z-index:99;pointer-events:none;animation:fall linear forwards}
-@keyframes fall{to{transform:translate(var(--drift),110vh) rotate(700deg);opacity:.1}}
-@media(max-width:650px){header{flex-direction:column;align-items:flex-start}.hero{grid-template-columns:1fr}.doodle{font-size:48px}.split{grid-template-columns:1fr}.card{padding:18px}h1{letter-spacing:-1px}.branch{gap:8px}.node{min-width:0}}
+@keyframes fall{to{transform:translate(var(--drift),110vh) rotate(700deg);opacity:.15}}
+@media(max-width:650px){header{align-items:flex-start;flex-direction:column}.hero{grid-template-columns:1fr}.doodle{font-size:48px}.split{grid-template-columns:1fr}.card{padding:18px}h1{letter-spacing:-1px}}
 </style>
 </head>
 <body>
 <header>
- <div class="brand">Petal <span>Logic</span> 🌷</div>
- <nav><a href="#intro">Intro</a><a href="#works">How it works</a><a href="#uses">Uses</a><a href="#play">Tree playground</a><a href="#code">Python</a></nav>
+ <div class="brand">Bloom <span>& Binary</span> 🌷</div>
+ <nav>
+  <a href="#intro">Intro</a><a href="#works">How it works</a>
+  <a href="#uses">Uses</a><a href="#graph">Graph</a><a href="#code">Python</a>
+ </nav>
 </header>
 
 <main>
 <section class="hero">
  <div>
-  <div class="kicker">A LITTLE MACHINE LEARNING JOURNAL · 03</div>
-  <h1>Decision<br><em>Trees.</em> ♡</h1>
-  <p>What if a machine learned by asking a series of little questions? Follow the branches, discover flower species, and watch a decision tree think.</p>
-  <a class="btn" href="#intro">Let's grow some knowledge ↓</a>
+  <div class="kicker">THE LITTLE ML JOURNAL · CHAPTER 02</div>
+  <h1>Logistic<br><em>Regression.</em> ♡</h1>
+  <p>What if data could help us choose between two possibilities? Let's explore how a machine learns to classify, one probability at a time.</p>
+  <a class="btn" href="#intro">Come explore with me ↓</a>
  </div>
- <div class="doodle">🌳🌸<small>every answer starts with a question</small></div>
+ <div class="doodle">🌼📊<small>tiny data, big discoveries</small></div>
 </section>
 
 <div class="chips">
- <a href="#intro">🌷 Introduction</a><a href="#works">✿ How it works</a><a href="#uses">☁ Uses</a><a href="#play">🌼 Auto tree</a><a href="#code">⌘ Real data + code</a>
+ <a href="#intro">🌷 Introduction</a><a href="#works">✿ How it works</a>
+ <a href="#uses">☁ Uses</a><a href="#graph">↗ Graph</a><a href="#code">⌘ Real data + code</a>
 </div>
 
 <section class="card" id="intro">
- <div class="heading"><span class="num">01</span><h2>What is a Decision Tree?</h2></div>
- <p>A Decision Tree is a supervised machine learning algorithm that learns simple decision rules from data. It can classify items into categories or predict numerical values.</p>
- <div class="formula">Question → Branch → Answer<small>Follow the conditions until you reach a final prediction, called a leaf.</small></div>
+ <div class="heading"><span class="num">01</span><h2>What is Logistic Regression?</h2></div>
+ <p>Logistic Regression is a supervised machine learning algorithm used mainly for <b>classification</b>. It estimates the probability that an observation belongs to a class, such as yes/no or spam/not spam.</p>
+ <div class="formula">p = 1 / (1 + e<sup>−z</sup>)<small>Sigmoid function · converts a score into a probability between 0 and 1</small></div>
  <div class="split">
-  <div class="note"><h3>🌱 Classification</h3><p>Predict a category, such as the species of a flower.</p></div>
-  <div class="note pink"><h3>🌷 Regression</h3><p>Predict a number, such as a house price.</p></div>
+  <div class="note"><h3>🌱 Probability</h3><p>The model estimates how likely a class is, from 0 to 1.</p></div>
+  <div class="note pink"><h3>🌸 Class</h3><p>A threshold converts the probability into a predicted category.</p></div>
  </div>
- <p class="hand">Think of it like a flowchart that learns its questions from examples.</p>
+ <p class="hand">It has “regression” in its name, but it's commonly used for classification!</p>
 </section>
 
 <section class="card" id="works">
  <div class="heading"><span class="num">02</span><h2>How does it work?</h2></div>
  <div class="split">
-  <div class="note"><h3>01 · Learn</h3><p>The model studies labelled examples and searches for useful feature-based splits.</p></div>
-  <div class="note pink"><h3>02 · Split</h3><p>Each question sends an observation down a branch, such as petal width ≤ a threshold.</p></div>
-  <div class="note pink"><h3>03 · Repeat</h3><p>More questions divide the data into smaller groups.</p></div>
-  <div class="note"><h3>04 · Predict</h3><p>The final leaf gives the predicted class or numerical value.</p></div>
+  <div class="note"><h3>01 · Learn</h3><p>The algorithm studies examples with known class labels and learns a relationship between their features and labels.</p></div>
+  <div class="note pink"><h3>02 · Estimate</h3><p>It calculates a probability for the chosen class.</p></div>
+  <div class="note pink"><h3>03 · Decide</h3><p>A threshold, often 0.5, turns that probability into a class prediction.</p></div>
+  <div class="note"><h3>04 · Evaluate</h3><p>We compare predictions with true labels using metrics such as accuracy and precision.</p></div>
  </div>
- <p>The tree learns its decision rules during training. Limiting its depth can help prevent it from memorizing the training data.</p>
+ <p>For example, with a threshold of 0.5, a probability of 0.8 would be assigned to the positive class. The appropriate threshold depends on the problem.</p>
 </section>
 
 <section class="card" id="uses">
  <div class="heading"><span class="num">03</span><h2>Where is it used?</h2></div>
  <div class="split">
-  <div class="note"><h3>🌼 Plant classification</h3><p>Classify flower species using measurements.</p></div>
-  <div class="note pink"><h3>🛍️ Business</h3><p>Explore customer groups and outcomes.</p></div>
-  <div class="note pink"><h3>🏡 Property</h3><p>Estimate property values with a regression tree.</p></div>
-  <div class="note"><h3>📊 Research</h3><p>Learn readable decision rules from datasets.</p></div>
+  <div class="note"><h3>📧 Email filtering</h3><p>Classify messages as spam or not spam.</p></div>
+  <div class="note pink"><h3>🛍️ Customer analytics</h3><p>Estimate whether a customer may click or respond to an offer.</p></div>
+  <div class="note pink"><h3>🏦 Finance</h3><p>Help classify certain financial risks using suitable data.</p></div>
+  <div class="note"><h3>🔬 Research</h3><p>Model binary outcomes in carefully validated studies.</p></div>
  </div>
+ <p class="small">Predictions depend on data quality and validation; high-stakes decisions need appropriate expert oversight.</p>
 </section>
 
-<section class="card" id="play">
- <div class="heading"><span class="num">04</span><h2>The tree is thinking… 🌷</h2></div>
- <p>This little flower classifier runs automatically. It cycles through example petal measurements and highlights the path through a simplified decision tree. No clicking required!</p>
- <div class="stats">
-  <div class="stat"><strong id="sample">01</strong><span>Flower sample</span></div>
-  <div class="stat"><strong id="width">0.2</strong><span>Petal width (cm)</span></div>
-  <div class="stat"><strong id="species">Setosa</strong><span>Predicted species</span></div>
- </div>
- <div class="tree">
-  <div class="node" id="root"><b>🌱 Petal width ≤ 0.8 cm?</b><small>Start here · root node</small></div>
-  <div class="branch">
-   <div><div class="arrow">YES ↓</div><div class="node" id="setosa">🌸 Setosa<small>Leaf · prediction</small></div></div>
-   <div><div class="arrow">NO ↓</div><div class="node" id="second">Petal width ≤ 1.75 cm?<small>Ask another question</small></div></div>
-  </div>
-  <div class="branch">
-   <div><div class="node" id="versicolor">🌷 Versicolor<small>Leaf · prediction</small></div></div>
-   <div><div class="node" id="virginica">🌺 Virginica<small>Leaf · prediction</small></div></div>
-  </div>
- </div>
- <div id="status">Preparing the next flower… 🌼</div>
- <p class="small">The animation uses simplified illustrative rules to teach the idea. The Python model below is trained separately on the real Iris dataset; its learned rules may differ.</p>
- <div class="controls"><button class="btn" id="pause">Pause animation</button><button class="btn" id="again">Restart</button></div>
- <p class="hand">Every flower finds its own path. ♡</p>
-</section>
-
-<section class="card">
- <div class="heading"><span class="num">05</span><h2>Watch the flower measurements</h2></div>
- <p>These example points show how petal width varies across Iris species. The chart is illustrative; the Python model uses the actual dataset.</p>
- <canvas id="chart" width="760" height="300"></canvas>
- <div class="small">X-axis: sample order · Y-axis: petal width (cm)</div>
+<section class="card" id="graph">
+ <div class="heading"><span class="num">04</span><h2>Play with the probability curve</h2></div>
+ <p>This interactive sigmoid curve shows how changing the input score changes the estimated probability. Move the threshold and see how the predicted class changes.</p>
+ <canvas id="chart" width="760" height="320"></canvas>
+ <label for="score">Input score: <span id="scoreText">0</span></label>
+ <input id="score" type="range" min="-6" max="6" step=".1" value="0">
+ <label for="threshold">Classification threshold: <span id="thresholdText">0.50</span></label>
+ <input id="threshold" type="range" min=".1" max=".9" step=".05" value=".5">
+ <div class="result"><span>Estimated probability<br><small id="classText">Threshold: 0.50</small></span><strong id="prob">50.0%</strong></div>
+ <p class="small">Illustration only. The curve uses a simple sigmoid and is not fitted to the real dataset below.</p>
 </section>
 
 <section class="card" id="code">
- <div class="heading"><span class="num">06</span><h2>Real dataset + Python code</h2></div>
- <p>The real Iris dataset contains <b>150 flower samples</b>, four numerical features, and three species: Setosa, Versicolor, and Virginica. We'll train a Decision Tree classifier and measure its test accuracy.</p>
+ <div class="heading"><span class="num">05</span><h2>Real dataset + Python 🌿</h2></div>
+ <p>We will use scikit-learn's <b>Breast Cancer Wisconsin (Diagnostic)</b> dataset. It has 569 records, 30 numerical features, and two labels: benign and malignant. This is a standard educational dataset, not a medical diagnostic tool.</p>
  <div class="stats">
-  <div class="stat"><strong>150</strong><span>Samples</span></div>
-  <div class="stat"><strong>4</strong><span>Features</span></div>
-  <div class="stat"><strong>3</strong><span>Species</span></div>
+  <div class="stat"><strong>569</strong><span>Records</span></div>
+  <div class="stat"><strong>30</strong><span>Features</span></div>
+  <div class="stat"><strong>2</strong><span>Classes</span></div>
  </div>
- <p><a href="https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_iris.html" target="_blank" rel="noopener">Official Iris dataset documentation ↗</a></p>
- <div class="codehead"><span class="hand">Let's train a real tree ✿</span><button class="btn" onclick="copyCode()">Copy Python code</button></div>
-<pre><code id="python">from sklearn.datasets import load_iris
+ <p>Our code trains Logistic Regression using all 30 features, standardizes the data inside a pipeline, and reports test accuracy. The model's predictions must not be used for actual medical decisions.</p>
+ <p><a href="https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_breast_cancer.html" target="_blank" rel="noopener">Read the official dataset documentation ↗</a></p>
+ <div class="codehead"><span class="hand">Let's train a little model ♡</span><button class="btn" onclick="copyCode()">Copy Python code</button></div>
+<pre><code id="python">from sklearn.datasets import load_breast_cancer
 from sklearn.model_selection import train_test_split
-from sklearn.tree import DecisionTreeClassifier, plot_tree
-from sklearn.metrics import accuracy_score
-import matplotlib.pyplot as plt
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
+from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import accuracy_score, confusion_matrix
 
-iris = load_iris()
-X, y = iris.data, iris.target
+data = load_breast_cancer()
+X, y = data.data, data.target
 
 X_train, X_test, y_train, y_test = train_test_split(
     X, y, test_size=0.2, random_state=42, stratify=y
 )
 
-model = DecisionTreeClassifier(max_depth=3, random_state=42)
+model = make_pipeline(
+    StandardScaler(),
+    LogisticRegression(max_iter=5000)
+)
 model.fit(X_train, y_train)
-
 pred = model.predict(X_test)
-print("Total samples:", len(y))
+
+print("Total records:", len(y))
 print("Features:", X.shape[1])
 print("Test accuracy:", round(accuracy_score(y_test, pred), 3))
-
-plot_tree(model, feature_names=iris.feature_names,
-          class_names=iris.target_names, filled=True, rounded=True)
-plt.tight_layout()
-plt.show()</code></pre>
+print("Confusion matrix:")
+print(confusion_matrix(y_test, pred))</code></pre>
  <div class="split">
-  <div class="note"><h3>🌷 Test accuracy</h3><p>Shows the fraction of test examples classified correctly. The value is calculated when you run the code.</p></div>
-  <div class="note pink"><h3>🌼 Tree diagram</h3><p>Python displays the actual trained tree, including its feature questions and predicted classes.</p></div>
+  <div class="note"><h3>🌷 Accuracy</h3><p>The fraction of test predictions that match the true labels.</p></div>
+  <div class="note pink"><h3>🌼 Confusion matrix</h3><p>Shows correct and incorrect predictions for each class.</p></div>
  </div>
- <p class="small">Install the libraries if needed: <code>py -m pip install scikit-learn matplotlib</code>. The chart window appears after the model trains.</p>
+ <p class="small">Install the required library if needed: <code>py -m pip install scikit-learn</code>. Actual metric values appear when you run the code.</p>
 </section>
 
 <section class="final">
- <div style="font-size:37px">🌸 🌷 🌼</div>
- <div class="quote">“Life is a garden of choices.<br>Keep growing through every branch.”</div>
- <p>One question at a time, one new concept at a time. You're growing your own forest of knowledge.</p>
- <div class="hand">Keep blooming, little data scientist. ♡</div><br>
- <button class="btn" onclick="shower(55)">A little flower shower ✿</button>
+ <div style="font-size:36px">🌸 🌷 ✿</div>
+ <div class="quote">“Bloom at your own pace.<br>Every little thing you learn counts.”</div>
+ <p>You're not just learning algorithms — you're learning how to find meaning in data.</p>
+ <div class="hand">Keep growing, little data scientist. ♡</div>
+ <br><button class="btn" onclick="flowerShower(45)">Make it rain flowers 🌷</button>
 </section>
 </main>
-<footer>Petal Logic · where every question helps knowledge grow ♡</footer>
+<footer>Bloom & Binary · where curiosity blossoms ♡</footer>
 
 <script>
-function shower(n=20){
+// Flower shower when navigation links are clicked
+function flowerShower(count=24){
  const flowers=["🌸","🌷","🌼","✿","❀","💮"];
- for(let i=0;i<n;i++){
-  const e=document.createElement("span");e.className="petal";
-  e.textContent=flowers[Math.floor(Math.random()*flowers.length)];
-  e.style.left=Math.random()*100+"vw";
-  e.style.fontSize=(14+Math.random()*17)+"px";
-  e.style.animationDuration=(3+Math.random()*3)+"s";
-  e.style.setProperty("--drift",(Math.random()*150-75)+"px");
-  document.body.appendChild(e);setTimeout(()=>e.remove(),6500);
+ for(let i=0;i<count;i++){
+  const el=document.createElement("span");
+  el.className="petal";
+  el.textContent=flowers[Math.floor(Math.random()*flowers.length)];
+  el.style.left=Math.random()*100+"vw";
+  el.style.fontSize=(14+Math.random()*18)+"px";
+  el.style.animationDuration=(3+Math.random()*3)+"s";
+  el.style.setProperty("--drift",(Math.random()*160-80)+"px");
+  document.body.appendChild(el);
+  setTimeout(()=>el.remove(),6500);
  }
 }
-document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener("click",()=>shower(16)));
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+ a.addEventListener("click",()=>flowerShower(18));
+});
 
-const samples=[
- [.2,"Setosa"],[.4,"Setosa"],[.7,"Setosa"],
- [1.0,"Versicolor"],[1.2,"Versicolor"],[1.5,"Versicolor"],
- [1.8,"Virginica"],[2.0,"Virginica"],[2.3,"Virginica"]
-];
-let i=0,paused=false,timer=null;
+// Interactive sigmoid graph
 const $=id=>document.getElementById(id);
-function animateTree(){
- if(paused)return;
- const [w,name]=samples[i%samples.length];
- ["root","second","setosa","versicolor","virginica"].forEach(id=>$(id).classList.remove("active"));
- $("sample").textContent=String(i%samples.length+1).padStart(2,"0");
- $("width").textContent=w.toFixed(1);
- $("species").textContent=name;
- $("root").classList.add("active");
- $("status").textContent=`Flower ${i%samples.length+1}: checking petal width ${w.toFixed(1)} cm…`;
- shower(2);
- setTimeout(()=>{
-  if(paused)return;
-  if(w<=.8){
-   $("setosa").classList.add("active");
-   $("status").textContent="Petal width ≤ 0.8 → YES → Setosa 🌸";
-  }else{
-   $("second").classList.add("active");
-   $("status").textContent="Petal width > 0.8 → asking the next question…";
-   setTimeout(()=>{
-    if(paused)return;
-    if(w<=1.75){
-     $("versicolor").classList.add("active");
-     $("status").textContent="Petal width ≤ 1.75 → YES → Versicolor 🌷";
-    }else{
-     $("virginica").classList.add("active");
-     $("status").textContent="Petal width > 1.75 → NO → Virginica 🌺";
-    }
-   },700);
-  }
- },600);
- i++;
-}
-function start(){clearInterval(timer);animateTree();timer=setInterval(animateTree,2600)}
-$("pause").onclick=()=>{
- paused=!paused;$("pause").textContent=paused?"Resume animation":"Pause animation";
- if(!paused)start();
-};
-$("again").onclick=()=>{i=0;paused=false;$("pause").textContent="Pause animation";start()};
+function sigmoid(z){return 1/(1+Math.exp(-z))}
+function draw(){
+ const c=$("chart"),ctx=c.getContext("2d"),w=c.width,h=c.height,p=42;
+ const score=+$("score").value,threshold=+$("threshold").value;
+ const prob=sigmoid(score);
+ $("scoreText").textContent=score.toFixed(1);
+ $("thresholdText").textContent=threshold.toFixed(2);
+ $("prob").textContent=(prob*100).toFixed(1)+"%";
+ $("classText").textContent=prob>=threshold?"Predicted class: positive":"Predicted class: negative";
 
-// Illustrative petal-width chart
-function chart(){
- const c=$("chart"),ctx=c.getContext("2d"),w=c.width,h=c.height,p=40;
- const values=samples.map(s=>s[0]);
- const X=i=>p+i/(values.length-1)*(w-2*p);
- const Y=v=>h-p-v/2.6*(h-2*p);
- ctx.clearRect(0,0,w,h);ctx.strokeStyle="#eee3da";ctx.fillStyle="#817970";ctx.font="12px sans-serif";
- for(let v=0;v<=2.5;v+=.5){
-  ctx.beginPath();ctx.moveTo(p,Y(v));ctx.lineTo(w-p,Y(v));ctx.stroke();
-  ctx.fillText(v.toFixed(1),5,Y(v)+4);
+ const X=x=>p+(x+6)/12*(w-2*p);
+ const Y=y=>h-p-y*(h-2*p);
+ ctx.clearRect(0,0,w,h);
+ ctx.font="12px sans-serif";ctx.fillStyle="#817970";ctx.strokeStyle="#eee3dc";
+ for(let x=-6;x<=6;x+=2){
+  ctx.beginPath();ctx.moveTo(X(x),p);ctx.lineTo(X(x),h-p);ctx.stroke();
+  ctx.fillText(x,X(x)-4,h-p+18);
  }
- values.forEach((v,j)=>{
-  ctx.fillStyle=j<3?"#b46c87":j<6?"#78946f":"#d8a35c";
-  ctx.beginPath();ctx.arc(X(j),Y(v),6,0,Math.PI*2);ctx.fill();
- });
+ for(let y=0;y<=1.001;y+=.25){
+  ctx.beginPath();ctx.moveTo(p,Y(y));ctx.lineTo(w-p,Y(y));ctx.stroke();
+  ctx.fillText(y.toFixed(2),3,Y(y)+4);
+ }
+ ctx.strokeStyle="#54715c";ctx.lineWidth=3;ctx.beginPath();
+ for(let x=-6;x<=6;x+=.05){
+  if(x===-6)ctx.moveTo(X(x),Y(sigmoid(x)));
+  else ctx.lineTo(X(x),Y(sigmoid(x)));
+ }
+ ctx.stroke();
+ ctx.setLineDash([6,5]);ctx.strokeStyle="#bd7189";ctx.lineWidth=2;
+ ctx.beginPath();ctx.moveTo(p,Y(threshold));ctx.lineTo(w-p,Y(threshold));ctx.stroke();
+ ctx.setLineDash([]);
+ ctx.fillStyle="#bd7189";ctx.beginPath();ctx.arc(X(score),Y(prob),7,0,Math.PI*2);ctx.fill();
 }
+["score","threshold"].forEach(id=>$(id).addEventListener("input",draw));
 function copyCode(){
  navigator.clipboard.writeText($("python").innerText)
- .then(()=>alert("Copied! Happy coding 🌷"))
+ .then(()=>alert("Code copied! Happy coding 🌷"))
  .catch(()=>alert("Please select and copy the code manually."));
 }
-chart();start();
+draw();
 </script>
 </body>
 </html>

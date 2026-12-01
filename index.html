@@ -1,0 +1,451 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MarketMinds | Association Rule Learning</title>
+
+<style>
+:root {
+  --bg:#fffaf0;
+  --ink:#493342;
+  --pink:#f28caf;
+  --pink-dark:#d95f91;
+  --yellow:#ffe783;
+  --cream:#fff3d0;
+  --white:#ffffff;
+  --muted:#796776;
+  --border:#f2d5df;
+}
+* { box-sizing:border-box; scroll-behavior:smooth; }
+body {
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:Arial,sans-serif; line-height:1.65;
+}
+nav {
+  display:flex; justify-content:space-between; align-items:center;
+  padding:18px 7%; background:#fffaf0; position:sticky; top:0;
+  z-index:10; border-bottom:1px solid var(--border);
+}
+.logo { font-size:21px; font-weight:900; color:var(--pink-dark); }
+nav a { color:var(--ink); text-decoration:none; margin-left:18px; font-size:13px; }
+nav a:hover { color:var(--pink-dark); }
+.hero {
+  padding:75px 7%; display:grid; grid-template-columns:1.3fr 1fr;
+  gap:35px; align-items:center; background:var(--yellow);
+}
+.eyebrow { color:var(--pink-dark); font-size:12px; font-weight:bold; letter-spacing:2px; }
+h1 { font-size:clamp(40px,6vw,76px); line-height:1.04; margin:18px 0; letter-spacing:-3px; }
+h2 { font-size:32px; line-height:1.2; }
+p { color:var(--muted); }
+.hero-art {
+  background:linear-gradient(145deg,#f6a3bf,#ffe9a5);
+  border:1px solid #f4bfd0; border-radius:25px; padding:28px;
+  min-height:310px; display:flex; flex-direction:column; justify-content:space-between;
+}
+.basket { font-size:48px; letter-spacing:8px; }
+.big { font-size:29px; font-weight:bold; color:#713b56; }
+section { padding:65px 7%; }
+.section-top { max-width:680px; margin-bottom:30px; }
+.grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; }
+.card {
+  padding:24px; background:white; color:var(--ink);
+  border:1px solid var(--border); border-radius:18px;
+  box-shadow:0 7px 20px #d985a218;
+}
+.card h3 { margin-bottom:5px; }
+.emoji { font-size:32px; }
+.number { font-size:32px; font-weight:900; color:var(--pink-dark); }
+.dark { background:#fff0f5; }
+.dark .card { background:#fff; }
+.btn {
+  display:inline-block; padding:12px 18px; margin:8px 5px 0 0;
+  border:1px solid var(--pink-dark); border-radius:25px;
+  background:var(--pink); color:#fff; cursor:pointer;
+  text-decoration:none; font-weight:bold;
+}
+.btn:hover { background:var(--pink-dark); }
+.rule-box { background:var(--cream); border-radius:14px; padding:18px; margin-top:18px; }
+.barline { height:10px; background:#f9e1e9; border-radius:20px; overflow:hidden; margin:8px 0 17px; }
+.bar { height:100%; width:0; background:linear-gradient(90deg,var(--pink),#f6c94e); transition:width .4s; }
+label { display:block; font-weight:bold; margin-top:15px; }
+select {
+  padding:12px; width:100%; border:1px solid var(--border);
+  border-radius:10px; background:white; color:var(--ink); margin-top:5px;
+}
+.transaction { padding:12px; margin:8px 0; background:#fff7e4; border-radius:10px; font-size:14px; }
+.transaction strong { color:var(--pink-dark); }
+.products { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
+.product {
+  text-align:center; border:1px solid var(--border); background:white;
+  color:var(--ink); padding:12px 5px; border-radius:13px; cursor:pointer;
+}
+.product.selected { background:var(--yellow); border-color:var(--pink-dark); }
+.product span { display:block; font-size:26px; }
+.result { background:#ffe7ef; border:1px solid #f4b7cd; padding:18px; border-radius:14px; margin-top:15px; }
+pre {
+  white-space:pre-wrap; overflow-wrap:anywhere; font-size:13px; line-height:1.7;
+  background:#493342; color:#fff4df; padding:20px; border-radius:14px; overflow-x:auto;
+}
+footer { padding:50px 7%; background:#ffe783; text-align:center; border-top:1px solid var(--border); }
+.small { font-size:12px; color:#927584; }
+a { color:var(--pink-dark); }
+@media(max-width:750px) {
+  .hero { grid-template-columns:1fr; padding-top:45px; }
+  .grid { grid-template-columns:1fr; }
+  nav { padding:15px 5%; }
+  nav a { margin-left:8px; font-size:11px; }
+  section { padding:45px 5%; }
+  h1 { letter-spacing:-2px; }
+}
+</style>
+</head>
+
+<body>
+<nav>
+  <div class="logo">🎀 MarketMinds</div>
+  <div>
+    <a href="#learn">Learn</a>
+    <a href="#explore">Explore</a>
+    <a href="#python">Python</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div>
+    <div class="eyebrow">MACHINE LEARNING · UNSUPERVISED LEARNING</div>
+    <h1>Every basket tells a <span style="color:#d95f91">story.</span></h1>
+    <p>Discover how computers uncover hidden shopping patterns. Explore Association Rule Learning through interactive experiments, real calculations and Python.</p>
+    <a class="btn" href="#explore">Explore the data ↗</a>
+  </div>
+  <div class="hero-art">
+    <div class="basket">🛒 🍞 🥛</div>
+    <div>
+      <div class="eyebrow">A LITTLE PATTERN MAGIC ✨</div>
+      <div class="big">Bread → Milk</div>
+      <p>A simple basket can reveal a useful relationship.</p>
+    </div>
+    <div class="small">DATA IN. INSIGHTS OUT. 🌼</div>
+  </div>
+</header>
+
+<section id="learn">
+  <div class="section-top">
+    <div class="eyebrow">01 / THE IDEA</div>
+    <h2>What is Association Rule Learning?</h2>
+    <p>Association Rule Learning is an unsupervised machine-learning technique that discovers relationships between items that frequently occur together in a dataset.</p>
+  </div>
+  <div class="grid">
+    <div class="card"><div class="emoji">🛍️</div><h3>Market Basket Analysis</h3><p>Discover which products customers tend to purchase together.</p></div>
+    <div class="card"><div class="emoji">🔎</div><h3>Pattern Discovery</h3><p>Find combinations without needing a predefined target label.</p></div>
+    <div class="card"><div class="emoji">🎯</div><h3>Smart Decisions</h3><p>Use patterns to inform recommendations, promotions and product placement.</p></div>
+  </div>
+</section>
+
+<section class="dark">
+  <div class="section-top">
+    <div class="eyebrow">02 / THE THREE METRICS</div>
+    <h2>How do we measure a rule?</h2>
+    <p>Imagine 10 baskets: 4 contain bread, 5 contain milk and 3 contain both.</p>
+  </div>
+  <div class="grid">
+    <div class="card"><div class="number">30%</div><h3>Support</h3><p>How often do both items occur together?</p><p><strong>3 ÷ 10 = 30%</strong></p></div>
+    <div class="card"><div class="number">75%</div><h3>Confidence</h3><p>Of bread baskets, how many also contain milk?</p><p><strong>3 ÷ 4 = 75%</strong></p></div>
+    <div class="card"><div class="number">1.5</div><h3>Lift</h3><p>How much more often do they occur together than expected under independence?</p><p><strong>0.75 ÷ 0.50 = 1.5</strong></p></div>
+  </div>
+  <p class="small">Lift above 1 suggests positive association; below 1 suggests negative association; 1 indicates independence.</p>
+</section>
+
+<section id="explore">
+  <div class="section-top">
+    <div class="eyebrow">03 / INTERACTIVE LAB</div>
+    <h2>Build a shopping basket 🛒</h2>
+    <p>Select products from the sample dataset and discover how frequently they occur together.</p>
+  </div>
+  <div class="grid">
+    <div class="card">
+      <h3>Choose products</h3>
+      <div id="products" class="products"></div>
+      <button class="btn" onclick="analyze()">Analyze my basket ↗</button>
+      <button class="btn" onclick="resetBasket()">Reset</button>
+    </div>
+    <div class="card">
+      <h3>What the data says</h3>
+      <div id="analysis"><p>Select products and click Analyze.</p></div>
+    </div>
+    <div class="card">
+      <h3>Sample transactions</h3>
+      <p class="small">Illustrative data, not real customer records.</p>
+      <div id="transactions"></div>
+    </div>
+  </div>
+</section>
+
+<section style="background:#fff5d9">
+  <div class="section-top">
+    <div class="eyebrow">04 / RULE EXPLORER</div>
+    <h2>Change the rule. Change the insight.</h2>
+    <p>Choose two different products to calculate support, confidence and lift.</p>
+  </div>
+  <div class="grid">
+    <div class="card">
+      <label for="antecedent">IF customer buys</label>
+      <select id="antecedent" onchange="showRule()"></select>
+      <label for="consequent">THEN customer buys</label>
+      <select id="consequent" onchange="showRule()"></select>
+    </div>
+    <div class="card" style="grid-column:span 2">
+      <h3 id="ruleTitle">Bread → Milk</h3>
+      <p id="ruleText"></p>
+      <div>Support: <strong id="supportValue"></strong></div>
+      <div class="barline"><div id="supportBar" class="bar"></div></div>
+      <div>Confidence: <strong id="confidenceValue"></strong></div>
+      <div class="barline"><div id="confidenceBar" class="bar"></div></div>
+      <div>Lift: <strong id="liftValue"></strong></div>
+      <div class="barline"><div id="liftBar" class="bar"></div></div>
+      <div id="ruleResult" class="result"></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="section-top">
+    <div class="eyebrow">05 / THE WORKFLOW</div>
+    <h2>From raw baskets to useful rules</h2>
+  </div>
+  <div class="grid">
+    <div class="card"><div class="number">01</div><h3>Collect</h3><p>Gather transactions containing purchased items.</p></div>
+    <div class="card"><div class="number">02</div><h3>Find itemsets</h3><p>Identify combinations that meet minimum support.</p></div>
+    <div class="card"><div class="number">03</div><h3>Generate rules</h3><p>Evaluate confidence and lift, then interpret useful patterns.</p></div>
+  </div>
+  <div class="card" style="margin-top:20px">
+    <h3>Apriori vs. FP-Growth</h3>
+    <p><strong>Apriori:</strong> finds frequent itemsets level by level. Every subset of a frequent itemset must also be frequent.</p>
+    <p><strong>FP-Growth:</strong> uses a compressed tree structure to mine frequent patterns without candidate generation in the same way as Apriori.</p>
+  </div>
+</section>
+
+<section id="python" class="dark">
+  <div class="section-top">
+    <div class="eyebrow">06 / PYTHON LAB</div>
+    <h2>Run it with Apriori 🐍</h2>
+    <p>This example uses a small illustrative transaction dataset.</p>
+  </div>
+  <pre><code>pip install pandas mlxtend</code></pre>
+  <pre><code>import pandas as pd
+from mlxtend.preprocessing import TransactionEncoder
+from mlxtend.frequent_patterns import apriori, association_rules
+
+data = [
+    ['Bread', 'Milk', 'Butter'],
+    ['Bread', 'Milk'],
+    ['Bread', 'Butter'],
+    ['Milk', 'Butter'],
+    ['Bread', 'Milk', 'Butter'],
+    ['Bread', 'Milk'],
+    ['Milk', 'Butter'],
+    ['Bread', 'Milk', 'Butter']
+]
+
+te = TransactionEncoder()
+encoded = te.fit(data).transform(data)
+df = pd.DataFrame(encoded, columns=te.columns_)
+
+frequent = apriori(df, min_support=0.25, use_colnames=True)
+rules = association_rules(
+    frequent, metric='confidence', min_threshold=0.5
+)
+
+print("Frequent Itemsets:")
+print(frequent)
+print("\\nAssociation Rules:")
+print(rules[['antecedents', 'consequents',
+             'support', 'confidence', 'lift']])</code></pre>
+  <div class="rule-box">
+    <strong>Expected interpretation ✨</strong>
+    <p>The output lists frequent combinations and association rules. Values depend on the dataset and selected thresholds.</p>
+  </div>
+</section>
+
+<section>
+  <div class="section-top">
+    <div class="eyebrow">07 / BEYOND THE SUPERMARKET</div>
+    <h2>Where can we use it?</h2>
+  </div>
+  <div class="grid">
+    <div class="card"><div class="emoji">🛒</div><h3>Retail</h3><p>Product bundles and shelf planning.</p></div>
+    <div class="card"><div class="emoji">🎬</div><h3>Streaming</h3><p>Discover patterns in content watched together.</p></div>
+    <div class="card"><div class="emoji">💻</div><h3>E-commerce</h3><p>Recommend complementary products.</p></div>
+  </div>
+  <div class="card" style="margin-top:20px">
+    <h3>Important limitation</h3>
+    <p>Association does not prove causation. A strong rule does not mean one product causes someone to buy another. Results also depend on data quality, sample size and thresholds.</p>
+  </div>
+</section>
+
+<section style="text-align:center;background:#ffe783">
+  <div class="eyebrow">THE BIG TAKEAWAY 🌼</div>
+  <h2>Patterns become powerful when we understand them.</h2>
+  <p style="max-width:620px;margin:auto">Association Rule Learning turns transaction data into interpretable relationships that can support smarter decisions.</p>
+  <a class="btn" href="#explore">Try the lab again ↗</a>
+</section>
+
+<footer>
+  <div style="font-size:30px;color:#d95f91;font-weight:900">🎀 MarketMinds</div>
+  <p>Discover the connections hidden inside everyday transactions.</p>
+
+  <div style="max-width:650px;margin:30px auto;padding:25px;border:1px solid #f2bfd1;border-radius:18px;background:#fff7e4">
+    <div style="font-size:35px">🔗 🛒 📊</div>
+    <h2 style="color:#d95f91">Every transaction leaves a clue.</h2>
+    <p style="color:#796776;font-size:18px">Every pattern tells a story.</p>
+    <p>Association Rule Learning helps us discover what connects the items people choose — turning shopping baskets into useful insights.</p>
+  </div>
+
+  <a class="btn" href="https://your-site-name.netlify.app" target="_blank" rel="noopener noreferrer">Explore the Live Project ↗</a>
+
+  <p class="small">A Machine Learning Project · Association Rule Learning</p>
+  <p class="small">Built to explore the relationships between things we buy.</p>
+  <p class="small">© MarketMinds | Find the pattern. Understand the connection.</p>
+  <p class="small">Replace the placeholder Netlify URL with your deployed website address.</p>
+</footer>
+
+<script>
+const items = {
+  Bread:"🍞", Milk:"🥛", Butter:"🧈",
+  Eggs:"🥚", Coffee:"☕", Cookies:"🍪"
+};
+
+const data = [
+  ["Bread","Milk","Butter"],
+  ["Bread","Milk"],
+  ["Bread","Butter"],
+  ["Milk","Butter"],
+  ["Bread","Milk","Butter"],
+  ["Bread","Milk"],
+  ["Milk","Butter"],
+  ["Bread","Milk","Butter"],
+  ["Eggs","Milk","Bread"],
+  ["Coffee","Cookies"],
+  ["Coffee","Milk","Cookies"],
+  ["Eggs","Bread"],
+  ["Bread","Milk","Butter"],
+  ["Coffee","Cookies","Milk"],
+  ["Eggs","Milk"]
+];
+
+let selected = new Set(["Bread","Milk"]);
+const $ = id => document.getElementById(id);
+const pct = n => (n * 100).toFixed(1) + "%";
+const count = fn => data.filter(fn).length;
+
+function containsAll(basket, products) {
+  return products.every(p => basket.includes(p));
+}
+
+function renderProducts() {
+  $("products").innerHTML = Object.keys(items).map(p =>
+    `<button class="product ${selected.has(p) ? "selected" : ""}"
+      onclick="toggleProduct('${p}')">
+      <span>${items[p]}</span>${p}
+    </button>`
+  ).join("");
+}
+
+function toggleProduct(p) {
+  if (selected.has(p)) selected.delete(p);
+  else selected.add(p);
+  renderProducts();
+}
+
+function renderTransactions() {
+  $("transactions").innerHTML = data.slice(0,7).map((basket,i) =>
+    `<div class="transaction"><strong>#${i+1}</strong> ${
+      basket.map(p => items[p] + " " + p).join(" · ")
+    }</div>`
+  ).join("") + `<p class="small">Showing 7 of ${data.length} sample baskets.</p>`;
+}
+
+function analyze() {
+  const chosen = [...selected];
+  if (!chosen.length) {
+    $("analysis").innerHTML = "<p>Please select at least one product.</p>";
+    return;
+  }
+  const n = count(b => containsAll(b,chosen));
+  $("analysis").innerHTML = `
+    <div class="number">${n} / ${data.length}</div>
+    <p>Sample baskets contain all selected products.</p>
+    <div class="rule-box">
+      <strong>Joint support</strong>
+      <h2>${pct(n/data.length)}</h2>
+      <p>Share of transactions containing ${chosen.join(" + ")}.</p>
+    </div>
+    <p class="small">This describes the sample; it does not guarantee future purchases.</p>`;
+}
+
+function resetBasket() {
+  selected = new Set();
+  renderProducts();
+  analyze();
+}
+
+function setupSelectors() {
+  const names = Object.keys(items);
+  ["antecedent","consequent"].forEach(id => {
+    $(id).innerHTML = names.map(p =>
+      `<option value="${p}">${items[p]} ${p}</option>`
+    ).join("");
+  });
+  $("antecedent").value = "Bread";
+  $("consequent").value = "Milk";
+}
+
+function showRule() {
+  const a = $("antecedent").value;
+  const c = $("consequent").value;
+
+  if (a === c) {
+    $("ruleTitle").textContent = "Choose two different products";
+    $("ruleText").textContent = "The antecedent and consequent must be different.";
+    ["supportValue","confidenceValue","liftValue"].forEach(id => $(id).textContent = "—");
+    ["supportBar","confidenceBar","liftBar"].forEach(id => $(id).style.width = "0%");
+    $("ruleResult").textContent = "Select two different products to calculate the rule.";
+    return;
+  }
+
+  const nA = count(b => b.includes(a));
+  const nC = count(b => b.includes(c));
+  const nBoth = count(b => b.includes(a) && b.includes(c));
+  const support = nBoth / data.length;
+  const confidence = nA ? nBoth / nA : 0;
+  const lift = nC ? confidence / (nC / data.length) : 0;
+
+  $("ruleTitle").textContent = `${a} → ${c}`;
+  $("ruleText").textContent = `Among ${nA} baskets containing ${a}, ${nBoth} also contain ${c}.`;
+  $("supportValue").textContent = pct(support);
+  $("confidenceValue").textContent = pct(confidence);
+  $("liftValue").textContent = lift.toFixed(2);
+
+  $("supportBar").style.width = support * 100 + "%";
+  $("confidenceBar").style.width = confidence * 100 + "%";
+  $("liftBar").style.width = Math.min(lift / 2, 1) * 100 + "%";
+
+  const message = lift > 1.001
+    ? "Positive association in this sample: these products occur together more often than independence would suggest."
+    : lift < 0.999
+      ? "Negative association in this sample: these products occur together less often than independence would suggest."
+      : "These products are approximately independent in this sample.";
+
+  $("ruleResult").innerHTML = `<strong>Interpretation</strong><br>${message}
+    <br><span class="small">Lift bar is scaled from 0 to 2. Sample size: ${data.length} baskets.</span>`;
+}
+
+renderProducts();
+renderTransactions();
+setupSelectors();
+analyze();
+showRule();
+</script>
+</body>
+</html>

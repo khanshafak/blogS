@@ -3,427 +3,393 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PCA Café | Principal Component Analysis</title>
-<script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hierarchical Clustering 🍃</title>
+
 <style>
 :root{
- --brown:#573a35;--coffee:#79564d;--pink:#e8b9c2;
- --rose:#f6dfe2;--cream:#fff9f1;--tan:#e9d5c0;
- --text:#533d38;--soft:#8e726a;
+ --bg:#f7faef;--green:#dcebc9;--dark:#365744;
+ --mint:#edf5e5;--sage:#91b58a;--cream:#fffdf5;
+ --line:#d2e2c4;--text:#405746;--soft:#718573;
 }
 *{box-sizing:border-box;scroll-behavior:smooth}
-body{margin:0;background:var(--cream);color:var(--text);
- font-family:"Trebuchet MS",Arial,sans-serif}
-header{padding:17px 6%;display:flex;justify-content:space-between;
- align-items:center;gap:15px;flex-wrap:wrap;background:#f3e2d8;
- border-bottom:1px solid var(--tan)}
-.logo{font-weight:bold;font-size:20px;color:var(--brown)}
-nav{display:flex;gap:15px;flex-wrap:wrap}
-nav a{font-size:12px;text-decoration:none;color:var(--brown)}
-section{padding:42px 6%;scroll-margin-top:20px}
-.hero{display:grid;grid-template-columns:1fr 1fr;gap:25px;
- align-items:center;min-height:390px;
- background:radial-gradient(circle at 80% 20%,#f5dce0,transparent 48%)}
-.eyebrow{display:inline-block;padding:8px 13px;background:#f4e0e3;
- border-radius:20px;font-size:11px;letter-spacing:1px}
-h1{font-size:clamp(42px,6vw,65px);line-height:1.05;
- color:var(--brown);margin:18px 0}
-h1 span{color:#bd7185;font-style:italic}
-h2{color:var(--brown);font-size:29px}
-h3{color:var(--coffee)}
+body{
+ margin:0;background:var(--bg);color:var(--text);
+ font-family:"Trebuchet MS",Arial,sans-serif;
+}
+header{
+ padding:17px 6%;display:flex;justify-content:space-between;
+ align-items:center;gap:15px;flex-wrap:wrap;
+ background:#e7f0da;border-bottom:1px solid var(--line);
+}
+.logo{font-size:20px;font-weight:bold;color:var(--dark)}
+nav{display:flex;gap:16px;flex-wrap:wrap}
+nav a{font-size:12px;color:var(--dark);text-decoration:none}
+nav a:hover{color:#8b9e57}
+section{padding:48px 6%;scroll-margin-top:20px}
+.hero{
+ display:grid;grid-template-columns:1fr 1fr;gap:25px;
+ align-items:center;min-height:440px;
+ background:radial-gradient(circle at 80% 20%,#e0efcf,transparent 45%);
+}
+h1{font-size:clamp(40px,6vw,68px);line-height:1.08;
+ color:#4d7959;margin:18px 0}
+h2{color:#4d7959;font-size:30px}
+h3{color:#4d7959}
 p{font-size:14px;line-height:1.8}
-button{background:var(--brown);color:white;border:0;
- border-radius:25px;padding:12px 18px;cursor:pointer;font-weight:bold}
-button:hover{background:#a76577}
-.hero-art{background:linear-gradient(140deg,#f5e5d8,#f4dce3);
- border:1px solid #e7c8c8;border-radius:30px;padding:24px;text-align:center}
-.bear{font-size:76px;line-height:1.4}
+.eyebrow{
+ display:inline-block;background:#e2edcf;padding:8px 13px;
+ border-radius:25px;font-size:11px;letter-spacing:1px;
+}
+button{
+ background:#6c936e;color:white;border:0;border-radius:25px;
+ padding:12px 18px;cursor:pointer;font-weight:bold;
+}
+button:hover{background:#466d4e}
+.hero-art{
+ background:#e9f2df;border:2px dashed #a7c49a;
+ border-radius:35px;padding:25px;text-align:center;
+}
+.frog{font-size:92px;line-height:1.4}
 .books{font-size:25px;letter-spacing:5px}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.tag{background:white;padding:8px 12px;border-radius:20px;
+ display:inline-block;font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.card{background:white;border:1px solid #ead5ce;
- border-radius:22px;padding:21px;box-shadow:0 5px 15px #67463b0b}
-.pink{background:#f9e9eb}
-.brown{background:#f0e0d3}
+.card{
+ background:var(--cream);border:1px solid var(--line);
+ border-radius:23px;padding:22px;
+ box-shadow:0 5px 14px #607b4010;
+}
+.number{color:#79996b;font-weight:bold;font-size:13px}
+.mint{background:#edf5e5}
+.peach{background:#fff2e7}
+.demo{background:#eaf2e0}
+select{
+ padding:10px;border-radius:12px;border:1px solid #a9c79c;
+ background:white;color:var(--dark);
+}
+#tree{width:100%;height:auto;display:block}
+pre{
+ background:#263c32;color:#e2f1d8;padding:18px;
+ border-radius:16px;overflow:auto;font-size:12px;line-height:1.7;
+}
 .small{font-size:12px;color:var(--soft)}
-select{padding:10px;border:1px solid #d3a9a9;
- border-radius:12px;background:white;color:var(--brown)}
-pre{background:#302522;color:#f9e5df;padding:18px;
- border-radius:15px;overflow:auto;font-size:12px;line-height:1.7}
-.metric{font-size:25px;font-weight:bold;color:#a76577}
-#plot{height:410px;width:100%}
-.status{padding:12px;background:#f9e9eb;border-radius:12px;font-size:13px}
-footer{text-align:center;padding:28px;background:#f1dfd4}
+footer{
+ text-align:center;background:#e7f0da;padding:30px;
+ color:var(--dark);
+}
 @media(max-width:700px){
- .hero,.two{grid-template-columns:1fr}.grid{grid-template-columns:1fr}
- header{justify-content:center}nav{justify-content:center}
- section{padding:30px 5%}#plot{height:340px}
+ .hero,.two{grid-template-columns:1fr}
+ .grid{grid-template-columns:1fr}
+ header{justify-content:center}
+ nav{justify-content:center}
+ section{padding:35px 5%}
+ .frog{font-size:75px}
 }
 </style>
 </head>
+
 <body>
 
 <header>
- <div class="logo">☕ PCA Café</div>
+ <div class="logo">🍃 Little Data Garden</div>
  <nav>
   <a href="#home">Home</a>
-  <a href="#about">About PCA</a>
-  <a href="#analysis">Analysis</a>
-  <a href="#python">Python Code</a>
+  <a href="#learn">Learn</a>
+  <a href="#steps">Steps</a>
+  <a href="#demo">Try It</a>
+  <a href="#python">Python</a>
  </nav>
 </header>
 
 <section class="hero" id="home">
  <div>
-  <span class="eyebrow">☕ DATA ANALYSIS · IRIS DATASET</span>
-  <h1>Principal<br><span>Component</span><br>Analysis.</h1>
-  <h3>Finding patterns in four features.</h3>
+  <span class="eyebrow">🐸 YOUR LITTLE ML CORNER</span>
+  <h1>Hierarchical<br>Clustering 🍃</h1>
+  <h3>Little groups, one big family!</h3>
   <p>
-   PCA transforms correlated measurements into a smaller
-   number of new features. Explore the classic Iris dataset
-   and see how much variation the components preserve.
+   Imagine sorting your favourite things into groups.
+   First, similar things join together. Then, the groups
+   join into bigger groups. That's the basic idea of
+   Hierarchical Clustering!
   </p>
-  <a href="#analysis"><button>Explore the results →</button></a>
+  <a href="#learn"><button>Explore the topic →</button></a>
  </div>
+
  <div class="hero-art">
-  <div class="bear">🧸💻</div>
-  <h3>The PCA Study Table</h3>
-  <p>Four measurements. A simpler view of the data.</p>
-  <div class="books">📕 📗 📙</div>
-  <p>🍓 Measurements · 📊 Variance · ☕ Analysis</p>
+  <div class="frog">🐸💻</div>
+  <h3>Professor Froggy</h3>
+  <p>Learning data science, one tiny step at a time!</p>
+  <div class="books">📗 📘 📙</div>
+  <p class="tag">🌱 Python · Data · Discovery</p>
+  <p>🐇 "Let's find how everything connects!"</p>
  </div>
 </section>
 
-<section id="about">
- <span class="eyebrow">01 · THE CONCEPT</span>
- <h2>What does PCA do?</h2>
+<section id="learn">
+ <span class="eyebrow">01 · THE BASICS</span>
+ <h2>🌿 What is it?</h2>
+ <p>Hierarchical Clustering is an unsupervised machine learning
+ method that organizes similar data into a hierarchy of groups.</p>
+
  <div class="grid">
-  <div class="card pink">
-   <h3>📚 Original features</h3>
-   <p>The Iris dataset contains sepal length, sepal width,
-   petal length and petal width.</p>
+  <div class="card mint">
+   <h3>🫛 Clusters</h3>
+   <p>Groups of data points that are similar to each other.</p>
+  </div>
+  <div class="card peach">
+   <h3>🌳 Dendrogram</h3>
+   <p>A tree-like diagram showing how groups connect together.</p>
   </div>
   <div class="card">
-   <h3>🧩 New components</h3>
-   <p>PCA combines the original features into new directions
-   that capture variation in the measurements.</p>
-  </div>
-  <div class="card brown">
-   <h3>📉 Reduced dimensions</h3>
-   <p>Keeping two components lets us visualize the four-feature
-   dataset on a two-dimensional chart.</p>
+   <h3>📏 Distance</h3>
+   <p>Helps measure how close or far apart data points are.</p>
   </div>
  </div>
 </section>
 
-<section id="analysis">
- <span class="eyebrow">02 · LIVE DATA ANALYSIS</span>
- <h2>Iris Dataset Explorer 🌷</h2>
- <p>This page loads the real Iris dataset, calculates PCA,
- and plots the transformed measurements. The calculation is
- performed in your browser.</p>
+<section id="steps">
+ <span class="eyebrow">02 · THE PROCESS</span>
+ <h2>🐾 How does it work?</h2>
 
- <div class="card">
-  <div class="two">
-   <div>
-    <h3>Number of components</h3>
-    <select id="ncomp">
-     <option value="1">1 component</option>
-     <option value="2" selected>2 components</option>
-     <option value="3">3 components</option>
-     <option value="4">4 components</option>
-    </select>
-   </div>
-   <div>
-    <h3>Dataset information</h3>
-    <p id="dataStatus" class="status">Loading real Iris dataset…</p>
-   </div>
+ <div class="grid">
+  <div class="card">
+   <span class="number">STEP 01</span>
+   <h3>🍃 Start Small</h3>
+   <p>Every data point begins as its own cluster.</p>
   </div>
-
-  <div class="grid" style="margin-top:15px">
-   <div class="card pink">
-    <p>Samples</p><div class="metric" id="samples">—</div>
-   </div>
-   <div class="card brown">
-    <p>Original features</p><div class="metric">4</div>
-   </div>
-   <div class="card">
-    <p>Variance retained</p><div class="metric" id="variance">—</div>
-   </div>
+  <div class="card">
+   <span class="number">STEP 02</span>
+   <h3>🔎 Find Similarity</h3>
+   <p>Find the closest points or clusters using distance.</p>
   </div>
-
-  <h3>Principal Component Plot</h3>
-  <div id="plot"></div>
-  <p id="plotNote" class="small">
-   The chart will appear after the dataset has loaded.
-  </p>
+  <div class="card">
+   <span class="number">STEP 03</span>
+   <h3>🧩 Join Together</h3>
+   <p>Merge the closest clusters into a larger group.</p>
+  </div>
  </div>
 
- <div class="two" style="margin-top:18px">
-  <div class="card">
-   <h3>📊 Explained variance</h3>
-   <div id="variancePlot" style="height:300px"></div>
-   <p class="small">Shows the percentage of variance explained by each component.</p>
-  </div>
-  <div class="card pink">
-   <h3>🔎 What do the results mean?</h3>
-   <p id="interpretation">Calculating PCA results…</p>
-   <div class="divider"></div>
-   <p><b>PC1:</b> Captures the largest possible amount of variance.</p>
-   <p><b>PC2:</b> Captures the largest remaining amount, perpendicular to PC1.</p>
-  </div>
+ <div class="card mint" style="margin-top:16px">
+  <h3>🔁 Repeat the process</h3>
+  <p>Continue merging until all points belong to one hierarchy.
+  Later, cut the tree to choose the number of groups.</p>
  </div>
 </section>
 
 <section>
- <span class="eyebrow">03 · METHOD</span>
- <h2>Steps used in this analysis</h2>
- <div class="grid">
-  <div class="card"><h3>01. Load</h3>
-   <p>Load 150 samples and their four numerical measurements.</p></div>
-  <div class="card"><h3>02. Standardize</h3>
-   <p>Scale each feature to mean zero and unit variance.</p></div>
-  <div class="card"><h3>03. Transform</h3>
-   <p>Calculate the principal components and explained variance.</p></div>
+ <span class="eyebrow">03 · TWO APPROACHES</span>
+ <h2>🌱 Choose your direction</h2>
+ <div class="two">
+  <div class="card mint">
+   <h3>⬆️ Agglomerative</h3>
+   <p><b>Bottom-up</b></p>
+   <p>Start with individual points and merge them into bigger groups.</p>
+   <div style="font-size:24px">● + ● → ●● → 🌳</div>
+  </div>
+  <div class="card peach">
+   <h3>⬇️ Divisive</h3>
+   <p><b>Top-down</b></p>
+   <p>Start with one large group and split it into smaller groups.</p>
+   <div style="font-size:24px">🌳 → ●● + ●●</div>
+  </div>
  </div>
 </section>
 
-<section class="brown" id="python">
- <span class="eyebrow">04 · PYTHON IMPLEMENTATION</span>
- <h2>Reproduce the analysis in Python</h2>
- <p>Install the required packages first using your terminal:</p>
- <pre>pip install pandas numpy scikit-learn matplotlib</pre>
+<section class="demo" id="demo">
+ <span class="eyebrow">04 · INTERACTIVE CORNER</span>
+ <h2>🐸 Explore the Dendrogram</h2>
+ <p>Move the slider to change the cut height and explore
+ how many groups the example produces.</p>
+
+ <div class="card">
+  <label for="cut"><b>Tree cut level:</b></label>
+  <input id="cut" type="range" min="1" max="9" value="5"
+   style="accent-color:#71966b;vertical-align:middle">
+  <span id="level">5</span>
+
+  <div style="margin-top:15px">
+   <svg id="tree" viewBox="0 0 600 330"
+    role="img" aria-label="Illustrative clustering dendrogram"></svg>
+  </div>
+
+  <div class="card mint">
+   <h3 id="groups">3 groups 🌱</h3>
+   <p id="explanation">Move the slider to explore the hierarchy.</p>
+  </div>
+  <p class="small">Note: This is an educational illustration, not a
+  dendrogram calculated from a dataset.</p>
+ </div>
+</section>
+
+<section>
+ <span class="eyebrow">05 · REAL-LIFE USES</span>
+ <h2>🌍 Where is it used?</h2>
+ <div class="grid">
+  <div class="card">
+   <h3>🛍️ Shopping</h3>
+   <p>Discover groups of customers with similar behaviour.</p>
+  </div>
+  <div class="card">
+   <h3>🧬 Biology</h3>
+   <p>Explore similarities among species and biological samples.</p>
+  </div>
+  <div class="card">
+   <h3>📚 Documents</h3>
+   <p>Organize similar articles and documents into groups.</p>
+  </div>
+ </div>
+</section>
+
+<section class="mint" id="python">
+ <span class="eyebrow">06 · PYTHON LAB 🐍</span>
+ <h2>Let's write some code!</h2>
+ <p>This example uses the Iris dataset to create a real
+ hierarchical clustering dendrogram.</p>
 
  <div class="card">
   <pre id="code"><code>from sklearn.datasets import load_iris
 from sklearn.preprocessing import StandardScaler
-from sklearn.decomposition import PCA
+from scipy.cluster.hierarchy import linkage, dendrogram
 import matplotlib.pyplot as plt
 
 iris = load_iris()
 X = StandardScaler().fit_transform(iris.data)
 
-pca = PCA(n_components=2)
-X_pca = pca.fit_transform(X)
+tree = linkage(X, method="ward")
 
-print("Dataset shape:", iris.data.shape)
-print("PCA shape:", X_pca.shape)
-print("Explained variance:",
-      pca.explained_variance_ratio_.round(4))
-print("Total variance retained:",
-      round(pca.explained_variance_ratio_.sum()*100, 2), "%")
-
-for i, name in enumerate(iris.target_names):
-    mask = iris.target == i
-    plt.scatter(X_pca[mask, 0], X_pca[mask, 1],
-                label=name)
-
-plt.xlabel("Principal Component 1")
-plt.ylabel("Principal Component 2")
-plt.title("PCA of the Iris Dataset")
-plt.legend()
+plt.figure(figsize=(10, 5))
+dendrogram(tree)
+plt.title("Hierarchical Clustering")
+plt.xlabel("Data Points")
+plt.ylabel("Distance")
 plt.tight_layout()
 plt.show()</code></pre>
+
   <button onclick="copyCode()">Copy Python Code 📋</button>
-  <p id="copyStatus" class="small"></p>
+  <p id="copyMsg" class="small"></p>
+ </div>
+
+ <div class="two" style="margin-top:18px">
+  <div class="card">
+   <h3>📦 Libraries needed</h3>
+   <p>Install the libraries in your terminal:</p>
+   <pre>pip install scikit-learn scipy matplotlib</pre>
+  </div>
+  <div class="card peach">
+   <h3>💡 Tiny tip</h3>
+   <p><b>Ward linkage</b> merges groups in a way that minimizes
+   the increase in within-cluster variance.</p>
+   <p>StandardScaler helps put the features on a comparable scale.</p>
+  </div>
  </div>
 </section>
 
 <section>
- <div class="card pink" style="text-align:center;padding:30px">
-  <div class="bear">🧸☕🌷</div>
-  <h2>Analysis complete.</h2>
-  <p>The goal of PCA is to simplify the data while preserving
-  as much variation as possible.</p>
-  <a href="#home"><button>Back to top ↑</button></a>
+ <span class="eyebrow">07 · STUDY BREAK</span>
+ <h2>🐰 Data, but make it cute!</h2>
+ <div class="grid">
+  <div class="card mint" style="text-align:center">
+   <div style="font-size:58px">🐸📚</div>
+   <h3>Before clustering</h3>
+   <p>"Where does everything belong?"</p>
+  </div>
+  <div class="card peach" style="text-align:center">
+   <div style="font-size:58px">🐰🧩</div>
+   <h3>Finding similarities</h3>
+   <p>"These two groups look alike!"</p>
+  </div>
+  <div class="card" style="text-align:center">
+   <div style="font-size:58px">🐢🌳</div>
+   <h3>After clustering</h3>
+   <p>"Now I can see the connections."</p>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="card mint" style="text-align:center;padding:35px">
+  <div style="font-size:55px">🐸🍃🐇</div>
+  <h2>And that's Hierarchical Clustering!</h2>
+  <p>It helps us discover relationships, build groups,
+  and understand data step by step.</p>
+  <a href="#home"><button>Back to the beginning ↑</button></a>
  </div>
 </section>
 
 <footer>
- <div style="font-size:28px">☕ 🎀 🍓</div>
- <h3>PCA Café</h3>
- <p>Principal Component Analysis · Iris Dataset</p>
- <p class="small">A visual exploration of dimensionality reduction.</p>
+ <div style="font-size:30px">🍃 🐸 🍃</div>
+ <h3>Little Data Garden</h3>
+ <p>Growing curious minds, one concept at a time.</p>
+ <p class="small">Hierarchical Clustering · Machine Learning Blog</p>
 </footer>
 
 <script>
-let irisData = null;
-let irisLabels = null;
-let irisNames = null;
-let standardized = null;
-let scores = null;
-let eigenvalues = null;
-let varianceRatios = null;
+const slider=document.getElementById("cut");
+const svg=document.getElementById("tree");
 
-const colors = ["#a76577","#718c68","#c99b65"];
+function drawTree(){
+ const level=Number(slider.value);
+ document.getElementById("level").textContent=level;
 
-async function loadData(){
- const status = document.getElementById("dataStatus");
- try{
-  const url = "https://raw.githubusercontent.com/mwaskom/seaborn-data/master/iris.csv";
-  const response = await fetch(url);
-  if(!response.ok) throw new Error("Dataset download failed");
-  const csv = await response.text();
-  const rows = csv.trim().split(/\r?\n/).slice(1);
-  const parsed = rows.map(row=>row.split(","));
+ const leaves=[70,162,254,346,438,530];
+ const merges=[
+  {a:70,b:162,y:220,ya:270,yb:270},
+  {a:346,b:438,y:220,ya:270,yb:270},
+  {a:116,b:254,y:155,ya:220,yb:270},
+  {a:392,b:530,y:155,ya:220,yb:270},
+  {a:185,b:461,y:85,ya:155,yb:155}
+ ];
+ let s=`<rect x="35" y="20" width="530" height="260"
+ fill="#fffdf5" stroke="#d2e2c4" rx="12"/>`;
 
-  irisData = parsed.map(r=>r.slice(0,4).map(Number));
-  irisNames = parsed.map(r=>r[4]);
-  const unique = [...new Set(irisNames)];
-  irisLabels = irisNames.map(n=>unique.indexOf(n));
-
-  if(irisData.length!==150 || irisData.some(r=>r.some(v=>!Number.isFinite(v)))){
-   throw new Error("Dataset validation failed");
-  }
-
-  standardized = standardize(irisData);
-  const result = calculatePCA(standardized);
-  scores = result.scores;
-  eigenvalues = result.eigenvalues;
-  varianceRatios = result.ratios;
-
-  document.getElementById("samples").textContent=irisData.length;
-  status.textContent="Real Iris dataset loaded successfully ✓";
-  updateAnalysis();
- }catch(e){
-  status.textContent="Could not load data. Check your internet connection and reload.";
-  document.getElementById("plotNote").textContent=
-   "The live analysis requires access to the public Iris CSV dataset.";
+ for(let y=60;y<=250;y+=40){
+  s+=`<line x1="45" y1="${y}" x2="555" y2="${y}"
+  stroke="#e5eddb" stroke-dasharray="3 5"/>`;
  }
+
+ merges.forEach((m,i)=>{
+  s+=`<path d="M${m.a} ${m.ya} V${m.y} H${m.b} V${m.yb}"
+  fill="none" stroke="${i<level/2?"#76a578":"#b0c6a1"}"
+  stroke-width="3" stroke-linecap="round"/>`;
+ });
+
+ const cutY=270-level*23;
+ s+=`<line x1="42" y1="${cutY}" x2="558" y2="${cutY}"
+ stroke="#e5a66e" stroke-width="2" stroke-dasharray="7 5"/>`;
+
+ leaves.forEach((x,i)=>{
+  s+=`<circle cx="${x}" cy="270" r="5" fill="#71966b"/>
+  <text x="${x}" y="300" font-size="12" text-anchor="middle"
+  fill="#405746">P${i+1}</text>`;
+ });
+
+ s+=`<text x="300" y="325" text-anchor="middle"
+ fill="#405746" font-size="12">Data points 🍃</text>`;
+ svg.innerHTML=s;
+
+ const n=level<=2?5:level<=4?4:level<=6?3:level<=8?2:1;
+ document.getElementById("groups").textContent=n+
+  (n===1?" group":" groups")+" 🌱";
+ document.getElementById("explanation").textContent=
+  n===1?"At this cut, all points belong to one group.":
+  "At this cut, the illustration shows "+n+
+  " groups. Lower cuts generally produce more groups.";
 }
-
-function standardize(data){
- const n=data.length, p=data[0].length;
- const means=[], stds=[];
- for(let j=0;j<p;j++){
-  const m=data.reduce((s,r)=>s+r[j],0)/n;
-  means.push(m);
-  const sd=Math.sqrt(data.reduce((s,r)=>s+(r[j]-m)**2,0)/(n-1));
-  stds.push(sd);
- }
- return data.map(r=>r.map((v,j)=>(v-means[j])/stds[j]));
-}
-
-// Jacobi eigenvalue algorithm for a real symmetric matrix.
-function eigenSymmetric(matrix){
- const n=matrix.length;
- const a=matrix.map(r=>r.slice());
- const v=Array.from({length:n},(_,i)=>
-  Array.from({length:n},(_,j)=>i===j?1:0));
-
- for(let iter=0;iter<100*n*n;iter++){
-  let p=0,q=1,max=0;
-  for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){
-   if(Math.abs(a[i][j])>max){max=Math.abs(a[i][j]);p=i;q=j;}
-  }
-  if(max<1e-12)break;
-
-  const angle=.5*Math.atan2(2*a[p][q],a[q][q]-a[p][p]);
-  const c=Math.cos(angle),s=Math.sin(angle);
-  const app=c*c*a[p][p]-2*s*c*a[p][q]+s*s*a[q][q];
-  const aqq=s*s*a[p][p]+2*s*c*a[p][q]+c*c*a[q][q];
-
-  for(let k=0;k<n;k++){
-   if(k!==p && k!==q){
-    const akp=a[k][p],akq=a[k][q];
-    a[k][p]=a[p][k]=c*akp-s*akq;
-    a[k][q]=a[q][k]=s*akp+c*akq;
-   }
-  }
-  a[p][p]=app;a[q][q]=aqq;a[p][q]=a[q][p]=0;
-
-  for(let k=0;k<n;k++){
-   const vkp=v[k][p],vkq=v[k][q];
-   v[k][p]=c*vkp-s*vkq;
-   v[k][q]=s*vkp+c*vkq;
-  }
- }
- const order=Array.from({length:n},(_,i)=>i)
-  .sort((i,j)=>a[j][j]-a[i][i]);
- return {
-  values:order.map(i=>a[i][i]),
-  vectors:order.map(i=>v.map(row=>row[i]))
- };
-}
-
-function calculatePCA(X){
- const n=X.length,p=X[0].length;
- const cov=Array.from({length:p},()=>Array(p).fill(0));
- for(let i=0;i<p;i++)for(let j=0;j<p;j++){
-  for(let r=0;r<n;r++)cov[i][j]+=X[r][i]*X[r][j];
-  cov[i][j]/=(n-1);
- }
- const eig=eigenSymmetric(cov);
- const total=eig.values.reduce((a,b)=>a+b,0);
- const ratios=eig.values.map(v=>v/total);
- const projected=X.map(row=>eig.vectors.map(vec=>
-  row.reduce((sum,value,j)=>sum+value*vec[j],0)));
- return {scores:projected,eigenvalues:eig.values,ratios};
-}
-
-function updateAnalysis(){
- if(!scores)return;
- const k=Number(document.getElementById("ncomp").value);
- const retained=varianceRatios.slice(0,k).reduce((a,b)=>a+b,0);
- document.getElementById("variance").textContent=(retained*100).toFixed(2)+"%";
- document.getElementById("interpretation").textContent=
-  k+" component"+(k>1?"s":"")+" retain "+(retained*100).toFixed(2)+
-  "% of the total standardized data variance.";
-
- const traces=[];
- const names=["setosa","versicolor","virginica"];
- for(let group=0;group<3;group++){
-  const ids=irisLabels.map((v,i)=>v===group?i:-1).filter(i=>i>=0);
-  traces.push({
-   x:ids.map(i=>scores[i][0]),
-   y:ids.map(i=>k>1?scores[i][1]:0),
-   mode:"markers",type:"scatter",name:names[group],
-   marker:{size:8,color:colors[group],opacity:.8},
-   text:ids.map(i=>names[group]),
-   hovertemplate:"PC1: %{x:.2f}<br>PC2: %{y:.2f}<extra>"+names[group]+"</extra>"
-  });
- }
- Plotly.react("plot",traces,{
-  paper_bgcolor:"#ffffff",plot_bgcolor:"#fff9f1",
-  margin:{l:55,r:20,t:20,b:55},
-  xaxis:{title:"Principal Component 1",gridcolor:"#eadbd5"},
-  yaxis:{title:k>1?"Principal Component 2":"PC2 (not displayed)",gridcolor:"#eadbd5"},
-  legend:{orientation:"h",y:-.2},
-  font:{color:"#533d38"}
- },{responsive:true,displaylogo:false});
-
- document.getElementById("plotNote").textContent=
-  "Each point is a real flower. Colours represent the three known Iris species. "+
-  (k===1?"PC1 is shown; the second axis is zero because only one component is retained.":
-  "PC1 and PC2 are plotted from the calculated PCA scores.");
-
- const barTrace={
-  x:["PC1","PC2","PC3","PC4"],
-  y:varianceRatios.map(v=>v*100),
-  type:"bar",
-  marker:{color:colors[0]},
-  hovertemplate:"%{x}: %{y:.2f}%<extra></extra>"
- };
- Plotly.react("variancePlot",[barTrace],{
-  paper_bgcolor:"#ffffff",plot_bgcolor:"#fff9f1",
-  margin:{l:45,r:10,t:10,b:40},
-  yaxis:{title:"Variance explained (%)",gridcolor:"#eadbd5"},
-  font:{color:"#533d38"}
- },{responsive:true,displaylogo:false});
-}
-
-document.getElementById("ncomp").addEventListener("change",updateAnalysis);
+slider.addEventListener("input",drawTree);
+drawTree();
 
 function copyCode(){
  const code=document.querySelector("#code code").innerText;
  navigator.clipboard.writeText(code).then(()=>{
-  document.getElementById("copyStatus").textContent="Code copied successfully!";
+  document.getElementById("copyMsg").textContent="Copied! 🌿";
  }).catch(()=>{
-  document.getElementById("copyStatus").textContent="Select and copy the code manually.";
+  document.getElementById("copyMsg").textContent=
+  "Select and copy the code manually.";
  });
 }
-loadData();
 </script>
+
 </body>
 </html>

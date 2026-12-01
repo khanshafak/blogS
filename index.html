@@ -4,88 +4,77 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Hierarchical Clustering 🍃</title>
+<title>K-Means Clustering 🎀</title>
 
 <style>
-:root{
- --bg:#f7faef;--green:#dcebc9;--dark:#365744;
- --mint:#edf5e5;--sage:#91b58a;--cream:#fffdf5;
- --line:#d2e2c4;--text:#405746;--soft:#718573;
-}
 *{box-sizing:border-box;scroll-behavior:smooth}
 body{
- margin:0;background:var(--bg);color:var(--text);
+ margin:0;background:#fcf9ff;color:#392568;
  font-family:"Trebuchet MS",Arial,sans-serif;
 }
 header{
- padding:17px 6%;display:flex;justify-content:space-between;
+ position:sticky;top:0;z-index:5;background:#eee5ff;
+ padding:16px 6%;display:flex;justify-content:space-between;
  align-items:center;gap:15px;flex-wrap:wrap;
- background:#e7f0da;border-bottom:1px solid var(--line);
+ border-bottom:1px solid #d9c6ff;
 }
-.logo{font-size:20px;font-weight:bold;color:var(--dark)}
+.logo{font-size:22px;font-weight:bold}
 nav{display:flex;gap:16px;flex-wrap:wrap}
-nav a{font-size:12px;color:var(--dark);text-decoration:none}
-nav a:hover{color:#8b9e57}
-section{padding:48px 6%;scroll-margin-top:20px}
+nav a{color:#51368a;text-decoration:none;font-size:13px}
+nav a:hover{color:#a05ad5}
+section{padding:32px 6%;scroll-margin-top:75px}
 .hero{
- display:grid;grid-template-columns:1fr 1fr;gap:25px;
- align-items:center;min-height:440px;
- background:radial-gradient(circle at 80% 20%,#e0efcf,transparent 45%);
+ display:grid;grid-template-columns:1fr 1fr;
+ gap:25px;align-items:center;min-height:390px;
 }
-h1{font-size:clamp(40px,6vw,68px);line-height:1.08;
- color:#4d7959;margin:18px 0}
-h2{color:#4d7959;font-size:30px}
-h3{color:#4d7959}
-p{font-size:14px;line-height:1.8}
-.eyebrow{
- display:inline-block;background:#e2edcf;padding:8px 13px;
- border-radius:25px;font-size:11px;letter-spacing:1px;
-}
+h1{font-size:clamp(40px,6vw,68px);line-height:1.05;
+ color:#8152c6;margin:12px 0}
+h2{color:#7950bd;margin-top:0}
+p{line-height:1.7}
+.tag{background:#eadfff;padding:7px 13px;border-radius:20px;
+ font-size:12px;display:inline-block}
 button{
- background:#6c936e;color:white;border:0;border-radius:25px;
- padding:12px 18px;cursor:pointer;font-weight:bold;
+ background:#8054c7;color:white;border:0;border-radius:25px;
+ padding:12px 20px;cursor:pointer;font-weight:bold;
 }
-button:hover{background:#466d4e}
+button:hover{background:#59378f}
 .hero-art{
- background:#e9f2df;border:2px dashed #a7c49a;
- border-radius:35px;padding:25px;text-align:center;
+ background:linear-gradient(140deg,#eee4ff,#fff0f6);
+ border:1px solid #ddc9ff;border-radius:28px;
+ padding:24px;text-align:center;
 }
-.frog{font-size:92px;line-height:1.4}
-.books{font-size:25px;letter-spacing:5px}
-.tag{background:white;padding:8px 12px;border-radius:20px;
- display:inline-block;font-size:12px}
+.kitty{font-size:100px;line-height:1.3}
+.books{font-size:24px;margin:10px}
+.card{
+ background:white;border:1px solid #e0d0ff;
+ border-radius:20px;padding:22px;
+ box-shadow:0 5px 15px #7040a00c;
+}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.card{
- background:var(--cream);border:1px solid var(--line);
- border-radius:23px;padding:22px;
- box-shadow:0 5px 14px #607b4010;
+.step-number{
+ background:#e8dcff;color:#7043ad;border-radius:50%;
+ padding:8px 12px;font-weight:bold;
 }
-.number{color:#79996b;font-weight:bold;font-size:13px}
-.mint{background:#edf5e5}
-.peach{background:#fff2e7}
-.demo{background:#eaf2e0}
-select{
- padding:10px;border-radius:12px;border:1px solid #a9c79c;
- background:white;color:var(--dark);
-}
-#tree{width:100%;height:auto;display:block}
+.demo{background:#f0e7ff}
+#plot{width:100%;height:auto;display:block}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px}
+.dot{display:inline-block;width:11px;height:11px;border-radius:50%;
+ margin-right:5px}
 pre{
- background:#263c32;color:#e2f1d8;padding:18px;
- border-radius:16px;overflow:auto;font-size:12px;line-height:1.7;
+ background:#211b3c;color:#e8dfff;padding:18px;
+ border-radius:14px;overflow:auto;font-size:12px;line-height:1.6;
 }
-.small{font-size:12px;color:var(--soft)}
-footer{
- text-align:center;background:#e7f0da;padding:30px;
- color:var(--dark);
-}
+footer{text-align:center;background:#eee5ff;padding:24px}
+.meme{background:#fff0f7;text-align:center}
+.small{font-size:13px;color:#76658e}
 @media(max-width:700px){
  .hero,.two{grid-template-columns:1fr}
  .grid{grid-template-columns:1fr}
  header{justify-content:center}
  nav{justify-content:center}
- section{padding:35px 5%}
- .frog{font-size:75px}
+ section{padding:25px 5%}
+ .kitty{font-size:80px}
 }
 </style>
 </head>
@@ -93,302 +82,243 @@ footer{
 <body>
 
 <header>
- <div class="logo">🍃 Little Data Garden</div>
+ <div class="logo">🎀 K-Means Clustering</div>
  <nav>
   <a href="#home">Home</a>
   <a href="#learn">Learn</a>
-  <a href="#steps">Steps</a>
-  <a href="#demo">Try It</a>
-  <a href="#python">Python</a>
+  <a href="#steps">How it works</a>
+  <a href="#demo">Demo</a>
+  <a href="#python">Python Code</a>
  </nav>
 </header>
 
 <section class="hero" id="home">
  <div>
-  <span class="eyebrow">🐸 YOUR LITTLE ML CORNER</span>
-  <h1>Hierarchical<br>Clustering 🍃</h1>
-  <h3>Little groups, one big family!</h3>
-  <p>
-   Imagine sorting your favourite things into groups.
-   First, similar things join together. Then, the groups
-   join into bigger groups. That's the basic idea of
-   Hierarchical Clustering!
-  </p>
-  <a href="#learn"><button>Explore the topic →</button></a>
+  <span class="tag">✦ MACHINE LEARNING FOR BEGINNERS ✦</span>
+  <h1>K-Means<br>Clustering 🎀</h1>
+  <h3>Find patterns. Create groups.</h3>
+  <p>K-Means is a machine learning algorithm that groups
+  similar data points together. Think of it as organizing
+  a messy collection into neat little groups!</p>
+  <a href="#learn"><button>Let's Learn ✨ →</button></a>
  </div>
 
  <div class="hero-art">
-  <div class="frog">🐸💻</div>
-  <h3>Professor Froggy</h3>
-  <p>Learning data science, one tiny step at a time!</p>
-  <div class="books">📗 📘 📙</div>
-  <p class="tag">🌱 Python · Data · Discovery</p>
-  <p>🐇 "Let's find how everything connects!"</p>
+  <div class="kitty">🐱💻</div>
+  <h3>Meet the little data scientist!</h3>
+  <p>Busy finding patterns, one cluster at a time.</p>
+  <div class="books">📚 📕 📗</div>
+  <span class="tag">Python · Data Science · Big Dreams</span>
+  <p class="small">☕ Laptop open. Books ready. Let's code!</p>
  </div>
 </section>
 
 <section id="learn">
- <span class="eyebrow">01 · THE BASICS</span>
- <h2>🌿 What is it?</h2>
- <p>Hierarchical Clustering is an unsupervised machine learning
- method that organizes similar data into a hierarchy of groups.</p>
-
+ <h2>🎀 What is K-Means?</h2>
  <div class="grid">
-  <div class="card mint">
-   <h3>🫛 Clusters</h3>
-   <p>Groups of data points that are similar to each other.</p>
-  </div>
-  <div class="card peach">
-   <h3>🌳 Dendrogram</h3>
-   <p>A tree-like diagram showing how groups connect together.</p>
+  <div class="card">
+   <h3>💜 K</h3>
+   <p>K is the number of groups we want to create.</p>
   </div>
   <div class="card">
-   <h3>📏 Distance</h3>
-   <p>Helps measure how close or far apart data points are.</p>
+   <h3>📍 Centroid</h3>
+   <p>The centre point of a cluster. Each group has one.</p>
+  </div>
+  <div class="card">
+   <h3>🫧 Clusters</h3>
+   <p>Groups of data points that are similar to each other.</p>
   </div>
  </div>
 </section>
 
 <section id="steps">
- <span class="eyebrow">02 · THE PROCESS</span>
- <h2>🐾 How does it work?</h2>
-
+ <h2>✨ How does it work?</h2>
  <div class="grid">
   <div class="card">
-   <span class="number">STEP 01</span>
-   <h3>🍃 Start Small</h3>
-   <p>Every data point begins as its own cluster.</p>
+   <span class="step-number">01</span>
+   <h3>Choose K</h3>
+   <p>Decide how many clusters you want.</p>
   </div>
   <div class="card">
-   <span class="number">STEP 02</span>
-   <h3>🔎 Find Similarity</h3>
-   <p>Find the closest points or clusters using distance.</p>
+   <span class="step-number">02</span>
+   <h3>Assign Points</h3>
+   <p>Each point joins its nearest centroid.</p>
   </div>
   <div class="card">
-   <span class="number">STEP 03</span>
-   <h3>🧩 Join Together</h3>
-   <p>Merge the closest clusters into a larger group.</p>
+   <span class="step-number">03</span>
+   <h3>Update Centres</h3>
+   <p>Move each centroid to the mean of its group.</p>
   </div>
  </div>
-
- <div class="card mint" style="margin-top:16px">
-  <h3>🔁 Repeat the process</h3>
-  <p>Continue merging until all points belong to one hierarchy.
-  Later, cut the tree to choose the number of groups.</p>
+ <div class="card" style="margin-top:16px">
+  <h3>🔁 Repeat</h3>
+  <p>Keep assigning points and updating centres until the groups stabilize.</p>
  </div>
 </section>
 
 <section>
- <span class="eyebrow">03 · TWO APPROACHES</span>
- <h2>🌱 Choose your direction</h2>
- <div class="two">
-  <div class="card mint">
-   <h3>⬆️ Agglomerative</h3>
-   <p><b>Bottom-up</b></p>
-   <p>Start with individual points and merge them into bigger groups.</p>
-   <div style="font-size:24px">● + ● → ●● → 🌳</div>
-  </div>
-  <div class="card peach">
-   <h3>⬇️ Divisive</h3>
-   <p><b>Top-down</b></p>
-   <p>Start with one large group and split it into smaller groups.</p>
-   <div style="font-size:24px">🌳 → ●● + ●●</div>
-  </div>
+ <h2>🌷 Where is it used?</h2>
+ <div class="grid">
+  <div class="card">🛍️ <b>Customer Groups</b><p>Group customers with similar interests.</p></div>
+  <div class="card">🖼️ <b>Image Compression</b><p>Reduce the number of colours in images.</p></div>
+  <div class="card">🎬 <b>Recommendations</b><p>Discover patterns in user preferences.</p></div>
  </div>
 </section>
 
 <section class="demo" id="demo">
- <span class="eyebrow">04 · INTERACTIVE CORNER</span>
- <h2>🐸 Explore the Dendrogram</h2>
- <p>Move the slider to change the cut height and explore
- how many groups the example produces.</p>
+ <h2>🐾 Interactive Clustering Lab</h2>
+ <p>Choose K and see how the data points are grouped!</p>
 
- <div class="card">
-  <label for="cut"><b>Tree cut level:</b></label>
-  <input id="cut" type="range" min="1" max="9" value="5"
-   style="accent-color:#71966b;vertical-align:middle">
-  <span id="level">5</span>
+ <label for="k">Number of clusters (K): </label>
+ <select id="k" style="padding:9px;border-radius:10px">
+  <option value="2">2 clusters</option>
+  <option value="3" selected>3 clusters</option>
+  <option value="4">4 clusters</option>
+ </select>
+ <button onclick="drawClusters()">Run Clustering ✨</button>
 
-  <div style="margin-top:15px">
-   <svg id="tree" viewBox="0 0 600 330"
-    role="img" aria-label="Illustrative clustering dendrogram"></svg>
+ <div class="card" style="margin-top:18px">
+  <svg id="plot" viewBox="0 0 500 300"
+       role="img" aria-label="Interactive clustering scatter plot"></svg>
+  <div class="legend">
+   <span><i class="dot" style="background:#9567db"></i>Cluster 1</span>
+   <span><i class="dot" style="background:#69b99a"></i>Cluster 2</span>
+   <span><i class="dot" style="background:#ee91c4"></i>Cluster 3</span>
+   <span>✖ Centroid</span>
   </div>
-
-  <div class="card mint">
-   <h3 id="groups">3 groups 🌱</h3>
-   <p id="explanation">Move the slider to explore the hierarchy.</p>
-  </div>
-  <p class="small">Note: This is an educational illustration, not a
-  dendrogram calculated from a dataset.</p>
+  <p id="result">Choose K to explore the groups.</p>
  </div>
 </section>
 
-<section>
- <span class="eyebrow">05 · REAL-LIFE USES</span>
- <h2>🌍 Where is it used?</h2>
- <div class="grid">
+<section class="two" id="python">
+ <div>
+  <h2>💻 Try it with Python</h2>
+  <p>This example uses the Iris flower dataset. K-Means
+  groups flowers using their petal measurements.</p>
   <div class="card">
-   <h3>🛍️ Shopping</h3>
-   <p>Discover groups of customers with similar behaviour.</p>
-  </div>
-  <div class="card">
-   <h3>🧬 Biology</h3>
-   <p>Explore similarities among species and biological samples.</p>
-  </div>
-  <div class="card">
-   <h3>📚 Documents</h3>
-   <p>Organize similar articles and documents into groups.</p>
+   <h3>Remember!</h3>
+   <p>K-Means does not know the flower names. It groups
+   data according to similarities in the measurements.</p>
+   <p>Cluster 0, 1 and 2 are group labels, not flower names.</p>
   </div>
  </div>
-</section>
 
-<section class="mint" id="python">
- <span class="eyebrow">06 · PYTHON LAB 🐍</span>
- <h2>Let's write some code!</h2>
- <p>This example uses the Iris dataset to create a real
- hierarchical clustering dendrogram.</p>
-
- <div class="card">
-  <pre id="code"><code>from sklearn.datasets import load_iris
+ <div>
+  <h2>🐍 Python Code</h2>
+  <pre><code>from sklearn.datasets import load_iris
+from sklearn.cluster import KMeans
 from sklearn.preprocessing import StandardScaler
-from scipy.cluster.hierarchy import linkage, dendrogram
-import matplotlib.pyplot as plt
 
 iris = load_iris()
-X = StandardScaler().fit_transform(iris.data)
+X = iris.data[:, [2, 3]]
+X = StandardScaler().fit_transform(X)
 
-tree = linkage(X, method="ward")
+model = KMeans(
+    n_clusters=3,
+    random_state=42,
+    n_init=10
+)
+labels = model.fit_predict(X)
 
-plt.figure(figsize=(10, 5))
-dendrogram(tree)
-plt.title("Hierarchical Clustering")
-plt.xlabel("Data Points")
-plt.ylabel("Distance")
-plt.tight_layout()
-plt.show()</code></pre>
-
+print("Total flowers:", len(X))
+print("Clusters:", model.n_clusters)
+print("First 10 labels:", labels[:10])</code></pre>
   <button onclick="copyCode()">Copy Python Code 📋</button>
   <p id="copyMsg" class="small"></p>
  </div>
-
- <div class="two" style="margin-top:18px">
-  <div class="card">
-   <h3>📦 Libraries needed</h3>
-   <p>Install the libraries in your terminal:</p>
-   <pre>pip install scikit-learn scipy matplotlib</pre>
-  </div>
-  <div class="card peach">
-   <h3>💡 Tiny tip</h3>
-   <p><b>Ward linkage</b> merges groups in a way that minimizes
-   the increase in within-cluster variance.</p>
-   <p>StandardScaler helps put the features on a comparable scale.</p>
-  </div>
- </div>
 </section>
 
 <section>
- <span class="eyebrow">07 · STUDY BREAK</span>
- <h2>🐰 Data, but make it cute!</h2>
+ <h2>😺 Study Break</h2>
  <div class="grid">
-  <div class="card mint" style="text-align:center">
-   <div style="font-size:58px">🐸📚</div>
+  <div class="card meme">
+   <div class="kitty" style="font-size:65px">🐱💻</div>
    <h3>Before clustering</h3>
-   <p>"Where does everything belong?"</p>
+   <p>"Everything is everywhere!"</p>
   </div>
-  <div class="card peach" style="text-align:center">
-   <div style="font-size:58px">🐰🧩</div>
-   <h3>Finding similarities</h3>
-   <p>"These two groups look alike!"</p>
-  </div>
-  <div class="card" style="text-align:center">
-   <div style="font-size:58px">🐢🌳</div>
+  <div class="card meme">
+   <div class="kitty" style="font-size:65px">🐱📚</div>
    <h3>After clustering</h3>
-   <p>"Now I can see the connections."</p>
+   <p>"Finally, some organized data!"</p>
   </div>
- </div>
-</section>
-
-<section>
- <div class="card mint" style="text-align:center;padding:35px">
-  <div style="font-size:55px">🐸🍃🐇</div>
-  <h2>And that's Hierarchical Clustering!</h2>
-  <p>It helps us discover relationships, build groups,
-  and understand data step by step.</p>
-  <a href="#home"><button>Back to the beginning ↑</button></a>
+  <div class="card meme">
+   <div class="kitty" style="font-size:65px">🎀🐈</div>
+   <h3>Choosing K</h3>
+   <p>"Let's compare the results carefully."</p>
+  </div>
  </div>
 </section>
 
 <footer>
- <div style="font-size:30px">🍃 🐸 🍃</div>
- <h3>Little Data Garden</h3>
- <p>Growing curious minds, one concept at a time.</p>
- <p class="small">Hierarchical Clustering · Machine Learning Blog</p>
+ <h3>🎀 Small groups. Big patterns. 🎀</h3>
+ <p>Made with 💜 for curious minds and future data scientists.</p>
+ <p class="small">K-Means Clustering · Machine Learning Blog</p>
 </footer>
 
 <script>
-const slider=document.getElementById("cut");
-const svg=document.getElementById("tree");
+function drawClusters(){
+ const svg = document.getElementById("plot");
+ const k = Number(document.getElementById("k").value);
+ const colors = ["#9567db","#69b99a","#ee91c4","#e9b94e"];
+ const centers = [
+  [115,175],[245,95],[370,175],[375,65]
+ ].slice(0,k);
 
-function drawTree(){
- const level=Number(slider.value);
- document.getElementById("level").textContent=level;
+ let out = `
+ <rect x="40" y="15" width="430" height="240"
+ fill="#fcfaff" stroke="#e4d8f7" rx="10"/>`;
 
- const leaves=[70,162,254,346,438,530];
- const merges=[
-  {a:70,b:162,y:220,ya:270,yb:270},
-  {a:346,b:438,y:220,ya:270,yb:270},
-  {a:116,b:254,y:155,ya:220,yb:270},
-  {a:392,b:530,y:155,ya:220,yb:270},
-  {a:185,b:461,y:85,ya:155,yb:155}
- ];
- let s=`<rect x="35" y="20" width="530" height="260"
- fill="#fffdf5" stroke="#d2e2c4" rx="12"/>`;
-
- for(let y=60;y<=250;y+=40){
-  s+=`<line x1="45" y1="${y}" x2="555" y2="${y}"
-  stroke="#e5eddb" stroke-dasharray="3 5"/>`;
+ for(let x=80;x<=440;x+=60){
+  out += `<line x1="${x}" y1="15" x2="${x}" y2="255"
+  stroke="#eee5fa"/>`;
+ }
+ for(let y=55;y<=235;y+=45){
+  out += `<line x1="40" y1="${y}" x2="470" y2="${y}"
+  stroke="#eee5fa"/>`;
  }
 
- merges.forEach((m,i)=>{
-  s+=`<path d="M${m.a} ${m.ya} V${m.y} H${m.b} V${m.yb}"
-  fill="none" stroke="${i<level/2?"#76a578":"#b0c6a1"}"
-  stroke-width="3" stroke-linecap="round"/>`;
+ let counts = Array(k).fill(0);
+
+ for(let i=0;i<120;i++){
+  const group = i % k;
+  const c = centers[group];
+  const angle = i * 2.399;
+  const radius = 10 + (i % 9) * 3;
+  const x = Math.max(48,Math.min(462,c[0]+Math.cos(angle)*radius));
+  const y = Math.max(22,Math.min(248,c[1]+Math.sin(angle)*radius));
+  counts[group]++;
+  out += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}"
+  r="3.5" fill="${colors[group]}" opacity=".8"/>`;
+ }
+
+ centers.forEach((c,i)=>{
+  out += `<path d="M${c[0]-7} ${c[1]-7} L${c[0]+7} ${c[1]+7}
+  M${c[0]+7} ${c[1]-7} L${c[0]-7} ${c[1]+7}"
+  stroke="#35245f" stroke-width="3" stroke-linecap="round"/>`;
  });
 
- const cutY=270-level*23;
- s+=`<line x1="42" y1="${cutY}" x2="558" y2="${cutY}"
- stroke="#e5a66e" stroke-width="2" stroke-dasharray="7 5"/>`;
+ out += `<text x="255" y="288" text-anchor="middle"
+ fill="#392568" font-size="13">Feature 1 →</text>
+ <text x="14" y="145" text-anchor="middle"
+ transform="rotate(-90 14 145)" fill="#392568" font-size="13">
+ Feature 2 →</text>`;
 
- leaves.forEach((x,i)=>{
-  s+=`<circle cx="${x}" cy="270" r="5" fill="#71966b"/>
-  <text x="${x}" y="300" font-size="12" text-anchor="middle"
-  fill="#405746">P${i+1}</text>`;
- });
-
- s+=`<text x="300" y="325" text-anchor="middle"
- fill="#405746" font-size="12">Data points 🍃</text>`;
- svg.innerHTML=s;
-
- const n=level<=2?5:level<=4?4:level<=6?3:level<=8?2:1;
- document.getElementById("groups").textContent=n+
-  (n===1?" group":" groups")+" 🌱";
- document.getElementById("explanation").textContent=
-  n===1?"At this cut, all points belong to one group.":
-  "At this cut, the illustration shows "+n+
-  " groups. Lower cuts generally produce more groups.";
+ svg.innerHTML = out;
+ document.getElementById("result").textContent =
+  "K = "+k+" · "+k+" groups displayed. Change K to compare the grouping!";
 }
-slider.addEventListener("input",drawTree);
-drawTree();
 
 function copyCode(){
- const code=document.querySelector("#code code").innerText;
+ const code = document.querySelector("#python pre code").innerText;
  navigator.clipboard.writeText(code).then(()=>{
-  document.getElementById("copyMsg").textContent="Copied! 🌿";
+  document.getElementById("copyMsg").textContent = "Code copied!";
  }).catch(()=>{
-  document.getElementById("copyMsg").textContent=
-  "Select and copy the code manually.";
+  document.getElementById("copyMsg").textContent =
+   "Select and copy the code manually.";
  });
 }
+
+drawClusters();
 </script>
 
 </body>

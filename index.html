@@ -3,449 +3,427 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MarketMinds | Association Rule Learning</title>
-
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PCA Café | Principal Component Analysis</title>
+<script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
 <style>
-:root {
-  --bg:#fffaf0;
-  --ink:#493342;
-  --pink:#f28caf;
-  --pink-dark:#d95f91;
-  --yellow:#ffe783;
-  --cream:#fff3d0;
-  --white:#ffffff;
-  --muted:#796776;
-  --border:#f2d5df;
+:root{
+ --brown:#573a35;--coffee:#79564d;--pink:#e8b9c2;
+ --rose:#f6dfe2;--cream:#fff9f1;--tan:#e9d5c0;
+ --text:#533d38;--soft:#8e726a;
 }
-* { box-sizing:border-box; scroll-behavior:smooth; }
-body {
-  margin:0; background:var(--bg); color:var(--ink);
-  font-family:Arial,sans-serif; line-height:1.65;
-}
-nav {
-  display:flex; justify-content:space-between; align-items:center;
-  padding:18px 7%; background:#fffaf0; position:sticky; top:0;
-  z-index:10; border-bottom:1px solid var(--border);
-}
-.logo { font-size:21px; font-weight:900; color:var(--pink-dark); }
-nav a { color:var(--ink); text-decoration:none; margin-left:18px; font-size:13px; }
-nav a:hover { color:var(--pink-dark); }
-.hero {
-  padding:75px 7%; display:grid; grid-template-columns:1.3fr 1fr;
-  gap:35px; align-items:center; background:var(--yellow);
-}
-.eyebrow { color:var(--pink-dark); font-size:12px; font-weight:bold; letter-spacing:2px; }
-h1 { font-size:clamp(40px,6vw,76px); line-height:1.04; margin:18px 0; letter-spacing:-3px; }
-h2 { font-size:32px; line-height:1.2; }
-p { color:var(--muted); }
-.hero-art {
-  background:linear-gradient(145deg,#f6a3bf,#ffe9a5);
-  border:1px solid #f4bfd0; border-radius:25px; padding:28px;
-  min-height:310px; display:flex; flex-direction:column; justify-content:space-between;
-}
-.basket { font-size:48px; letter-spacing:8px; }
-.big { font-size:29px; font-weight:bold; color:#713b56; }
-section { padding:65px 7%; }
-.section-top { max-width:680px; margin-bottom:30px; }
-.grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; }
-.card {
-  padding:24px; background:white; color:var(--ink);
-  border:1px solid var(--border); border-radius:18px;
-  box-shadow:0 7px 20px #d985a218;
-}
-.card h3 { margin-bottom:5px; }
-.emoji { font-size:32px; }
-.number { font-size:32px; font-weight:900; color:var(--pink-dark); }
-.dark { background:#fff0f5; }
-.dark .card { background:#fff; }
-.btn {
-  display:inline-block; padding:12px 18px; margin:8px 5px 0 0;
-  border:1px solid var(--pink-dark); border-radius:25px;
-  background:var(--pink); color:#fff; cursor:pointer;
-  text-decoration:none; font-weight:bold;
-}
-.btn:hover { background:var(--pink-dark); }
-.rule-box { background:var(--cream); border-radius:14px; padding:18px; margin-top:18px; }
-.barline { height:10px; background:#f9e1e9; border-radius:20px; overflow:hidden; margin:8px 0 17px; }
-.bar { height:100%; width:0; background:linear-gradient(90deg,var(--pink),#f6c94e); transition:width .4s; }
-label { display:block; font-weight:bold; margin-top:15px; }
-select {
-  padding:12px; width:100%; border:1px solid var(--border);
-  border-radius:10px; background:white; color:var(--ink); margin-top:5px;
-}
-.transaction { padding:12px; margin:8px 0; background:#fff7e4; border-radius:10px; font-size:14px; }
-.transaction strong { color:var(--pink-dark); }
-.products { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
-.product {
-  text-align:center; border:1px solid var(--border); background:white;
-  color:var(--ink); padding:12px 5px; border-radius:13px; cursor:pointer;
-}
-.product.selected { background:var(--yellow); border-color:var(--pink-dark); }
-.product span { display:block; font-size:26px; }
-.result { background:#ffe7ef; border:1px solid #f4b7cd; padding:18px; border-radius:14px; margin-top:15px; }
-pre {
-  white-space:pre-wrap; overflow-wrap:anywhere; font-size:13px; line-height:1.7;
-  background:#493342; color:#fff4df; padding:20px; border-radius:14px; overflow-x:auto;
-}
-footer { padding:50px 7%; background:#ffe783; text-align:center; border-top:1px solid var(--border); }
-.small { font-size:12px; color:#927584; }
-a { color:var(--pink-dark); }
-@media(max-width:750px) {
-  .hero { grid-template-columns:1fr; padding-top:45px; }
-  .grid { grid-template-columns:1fr; }
-  nav { padding:15px 5%; }
-  nav a { margin-left:8px; font-size:11px; }
-  section { padding:45px 5%; }
-  h1 { letter-spacing:-2px; }
+*{box-sizing:border-box;scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--text);
+ font-family:"Trebuchet MS",Arial,sans-serif}
+header{padding:17px 6%;display:flex;justify-content:space-between;
+ align-items:center;gap:15px;flex-wrap:wrap;background:#f3e2d8;
+ border-bottom:1px solid var(--tan)}
+.logo{font-weight:bold;font-size:20px;color:var(--brown)}
+nav{display:flex;gap:15px;flex-wrap:wrap}
+nav a{font-size:12px;text-decoration:none;color:var(--brown)}
+section{padding:42px 6%;scroll-margin-top:20px}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:25px;
+ align-items:center;min-height:390px;
+ background:radial-gradient(circle at 80% 20%,#f5dce0,transparent 48%)}
+.eyebrow{display:inline-block;padding:8px 13px;background:#f4e0e3;
+ border-radius:20px;font-size:11px;letter-spacing:1px}
+h1{font-size:clamp(42px,6vw,65px);line-height:1.05;
+ color:var(--brown);margin:18px 0}
+h1 span{color:#bd7185;font-style:italic}
+h2{color:var(--brown);font-size:29px}
+h3{color:var(--coffee)}
+p{font-size:14px;line-height:1.8}
+button{background:var(--brown);color:white;border:0;
+ border-radius:25px;padding:12px 18px;cursor:pointer;font-weight:bold}
+button:hover{background:#a76577}
+.hero-art{background:linear-gradient(140deg,#f5e5d8,#f4dce3);
+ border:1px solid #e7c8c8;border-radius:30px;padding:24px;text-align:center}
+.bear{font-size:76px;line-height:1.4}
+.books{font-size:25px;letter-spacing:5px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.card{background:white;border:1px solid #ead5ce;
+ border-radius:22px;padding:21px;box-shadow:0 5px 15px #67463b0b}
+.pink{background:#f9e9eb}
+.brown{background:#f0e0d3}
+.small{font-size:12px;color:var(--soft)}
+select{padding:10px;border:1px solid #d3a9a9;
+ border-radius:12px;background:white;color:var(--brown)}
+pre{background:#302522;color:#f9e5df;padding:18px;
+ border-radius:15px;overflow:auto;font-size:12px;line-height:1.7}
+.metric{font-size:25px;font-weight:bold;color:#a76577}
+#plot{height:410px;width:100%}
+.status{padding:12px;background:#f9e9eb;border-radius:12px;font-size:13px}
+footer{text-align:center;padding:28px;background:#f1dfd4}
+@media(max-width:700px){
+ .hero,.two{grid-template-columns:1fr}.grid{grid-template-columns:1fr}
+ header{justify-content:center}nav{justify-content:center}
+ section{padding:30px 5%}#plot{height:340px}
 }
 </style>
 </head>
-
 <body>
-<nav>
-  <div class="logo">🎀 MarketMinds</div>
-  <div>
-    <a href="#learn">Learn</a>
-    <a href="#explore">Explore</a>
-    <a href="#python">Python</a>
-  </div>
-</nav>
 
-<header class="hero">
-  <div>
-    <div class="eyebrow">MACHINE LEARNING · UNSUPERVISED LEARNING</div>
-    <h1>Every basket tells a <span style="color:#d95f91">story.</span></h1>
-    <p>Discover how computers uncover hidden shopping patterns. Explore Association Rule Learning through interactive experiments, real calculations and Python.</p>
-    <a class="btn" href="#explore">Explore the data ↗</a>
-  </div>
-  <div class="hero-art">
-    <div class="basket">🛒 🍞 🥛</div>
-    <div>
-      <div class="eyebrow">A LITTLE PATTERN MAGIC ✨</div>
-      <div class="big">Bread → Milk</div>
-      <p>A simple basket can reveal a useful relationship.</p>
-    </div>
-    <div class="small">DATA IN. INSIGHTS OUT. 🌼</div>
-  </div>
+<header>
+ <div class="logo">☕ PCA Café</div>
+ <nav>
+  <a href="#home">Home</a>
+  <a href="#about">About PCA</a>
+  <a href="#analysis">Analysis</a>
+  <a href="#python">Python Code</a>
+ </nav>
 </header>
 
-<section id="learn">
-  <div class="section-top">
-    <div class="eyebrow">01 / THE IDEA</div>
-    <h2>What is Association Rule Learning?</h2>
-    <p>Association Rule Learning is an unsupervised machine-learning technique that discovers relationships between items that frequently occur together in a dataset.</p>
-  </div>
-  <div class="grid">
-    <div class="card"><div class="emoji">🛍️</div><h3>Market Basket Analysis</h3><p>Discover which products customers tend to purchase together.</p></div>
-    <div class="card"><div class="emoji">🔎</div><h3>Pattern Discovery</h3><p>Find combinations without needing a predefined target label.</p></div>
-    <div class="card"><div class="emoji">🎯</div><h3>Smart Decisions</h3><p>Use patterns to inform recommendations, promotions and product placement.</p></div>
-  </div>
+<section class="hero" id="home">
+ <div>
+  <span class="eyebrow">☕ DATA ANALYSIS · IRIS DATASET</span>
+  <h1>Principal<br><span>Component</span><br>Analysis.</h1>
+  <h3>Finding patterns in four features.</h3>
+  <p>
+   PCA transforms correlated measurements into a smaller
+   number of new features. Explore the classic Iris dataset
+   and see how much variation the components preserve.
+  </p>
+  <a href="#analysis"><button>Explore the results →</button></a>
+ </div>
+ <div class="hero-art">
+  <div class="bear">🧸💻</div>
+  <h3>The PCA Study Table</h3>
+  <p>Four measurements. A simpler view of the data.</p>
+  <div class="books">📕 📗 📙</div>
+  <p>🍓 Measurements · 📊 Variance · ☕ Analysis</p>
+ </div>
 </section>
 
-<section class="dark">
-  <div class="section-top">
-    <div class="eyebrow">02 / THE THREE METRICS</div>
-    <h2>How do we measure a rule?</h2>
-    <p>Imagine 10 baskets: 4 contain bread, 5 contain milk and 3 contain both.</p>
+<section id="about">
+ <span class="eyebrow">01 · THE CONCEPT</span>
+ <h2>What does PCA do?</h2>
+ <div class="grid">
+  <div class="card pink">
+   <h3>📚 Original features</h3>
+   <p>The Iris dataset contains sepal length, sepal width,
+   petal length and petal width.</p>
   </div>
-  <div class="grid">
-    <div class="card"><div class="number">30%</div><h3>Support</h3><p>How often do both items occur together?</p><p><strong>3 ÷ 10 = 30%</strong></p></div>
-    <div class="card"><div class="number">75%</div><h3>Confidence</h3><p>Of bread baskets, how many also contain milk?</p><p><strong>3 ÷ 4 = 75%</strong></p></div>
-    <div class="card"><div class="number">1.5</div><h3>Lift</h3><p>How much more often do they occur together than expected under independence?</p><p><strong>0.75 ÷ 0.50 = 1.5</strong></p></div>
+  <div class="card">
+   <h3>🧩 New components</h3>
+   <p>PCA combines the original features into new directions
+   that capture variation in the measurements.</p>
   </div>
-  <p class="small">Lift above 1 suggests positive association; below 1 suggests negative association; 1 indicates independence.</p>
+  <div class="card brown">
+   <h3>📉 Reduced dimensions</h3>
+   <p>Keeping two components lets us visualize the four-feature
+   dataset on a two-dimensional chart.</p>
+  </div>
+ </div>
 </section>
 
-<section id="explore">
-  <div class="section-top">
-    <div class="eyebrow">03 / INTERACTIVE LAB</div>
-    <h2>Build a shopping basket 🛒</h2>
-    <p>Select products from the sample dataset and discover how frequently they occur together.</p>
-  </div>
-  <div class="grid">
-    <div class="card">
-      <h3>Choose products</h3>
-      <div id="products" class="products"></div>
-      <button class="btn" onclick="analyze()">Analyze my basket ↗</button>
-      <button class="btn" onclick="resetBasket()">Reset</button>
-    </div>
-    <div class="card">
-      <h3>What the data says</h3>
-      <div id="analysis"><p>Select products and click Analyze.</p></div>
-    </div>
-    <div class="card">
-      <h3>Sample transactions</h3>
-      <p class="small">Illustrative data, not real customer records.</p>
-      <div id="transactions"></div>
-    </div>
-  </div>
-</section>
+<section id="analysis">
+ <span class="eyebrow">02 · LIVE DATA ANALYSIS</span>
+ <h2>Iris Dataset Explorer 🌷</h2>
+ <p>This page loads the real Iris dataset, calculates PCA,
+ and plots the transformed measurements. The calculation is
+ performed in your browser.</p>
 
-<section style="background:#fff5d9">
-  <div class="section-top">
-    <div class="eyebrow">04 / RULE EXPLORER</div>
-    <h2>Change the rule. Change the insight.</h2>
-    <p>Choose two different products to calculate support, confidence and lift.</p>
+ <div class="card">
+  <div class="two">
+   <div>
+    <h3>Number of components</h3>
+    <select id="ncomp">
+     <option value="1">1 component</option>
+     <option value="2" selected>2 components</option>
+     <option value="3">3 components</option>
+     <option value="4">4 components</option>
+    </select>
+   </div>
+   <div>
+    <h3>Dataset information</h3>
+    <p id="dataStatus" class="status">Loading real Iris dataset…</p>
+   </div>
   </div>
-  <div class="grid">
-    <div class="card">
-      <label for="antecedent">IF customer buys</label>
-      <select id="antecedent" onchange="showRule()"></select>
-      <label for="consequent">THEN customer buys</label>
-      <select id="consequent" onchange="showRule()"></select>
-    </div>
-    <div class="card" style="grid-column:span 2">
-      <h3 id="ruleTitle">Bread → Milk</h3>
-      <p id="ruleText"></p>
-      <div>Support: <strong id="supportValue"></strong></div>
-      <div class="barline"><div id="supportBar" class="bar"></div></div>
-      <div>Confidence: <strong id="confidenceValue"></strong></div>
-      <div class="barline"><div id="confidenceBar" class="bar"></div></div>
-      <div>Lift: <strong id="liftValue"></strong></div>
-      <div class="barline"><div id="liftBar" class="bar"></div></div>
-      <div id="ruleResult" class="result"></div>
-    </div>
-  </div>
-</section>
 
-<section>
-  <div class="section-top">
-    <div class="eyebrow">05 / THE WORKFLOW</div>
-    <h2>From raw baskets to useful rules</h2>
+  <div class="grid" style="margin-top:15px">
+   <div class="card pink">
+    <p>Samples</p><div class="metric" id="samples">—</div>
+   </div>
+   <div class="card brown">
+    <p>Original features</p><div class="metric">4</div>
+   </div>
+   <div class="card">
+    <p>Variance retained</p><div class="metric" id="variance">—</div>
+   </div>
   </div>
-  <div class="grid">
-    <div class="card"><div class="number">01</div><h3>Collect</h3><p>Gather transactions containing purchased items.</p></div>
-    <div class="card"><div class="number">02</div><h3>Find itemsets</h3><p>Identify combinations that meet minimum support.</p></div>
-    <div class="card"><div class="number">03</div><h3>Generate rules</h3><p>Evaluate confidence and lift, then interpret useful patterns.</p></div>
+
+  <h3>Principal Component Plot</h3>
+  <div id="plot"></div>
+  <p id="plotNote" class="small">
+   The chart will appear after the dataset has loaded.
+  </p>
+ </div>
+
+ <div class="two" style="margin-top:18px">
+  <div class="card">
+   <h3>📊 Explained variance</h3>
+   <div id="variancePlot" style="height:300px"></div>
+   <p class="small">Shows the percentage of variance explained by each component.</p>
   </div>
-  <div class="card" style="margin-top:20px">
-    <h3>Apriori vs. FP-Growth</h3>
-    <p><strong>Apriori:</strong> finds frequent itemsets level by level. Every subset of a frequent itemset must also be frequent.</p>
-    <p><strong>FP-Growth:</strong> uses a compressed tree structure to mine frequent patterns without candidate generation in the same way as Apriori.</p>
+  <div class="card pink">
+   <h3>🔎 What do the results mean?</h3>
+   <p id="interpretation">Calculating PCA results…</p>
+   <div class="divider"></div>
+   <p><b>PC1:</b> Captures the largest possible amount of variance.</p>
+   <p><b>PC2:</b> Captures the largest remaining amount, perpendicular to PC1.</p>
   </div>
-</section>
-
-<section id="python" class="dark">
-  <div class="section-top">
-    <div class="eyebrow">06 / PYTHON LAB</div>
-    <h2>Run it with Apriori 🐍</h2>
-    <p>This example uses a small illustrative transaction dataset.</p>
-  </div>
-  <pre><code>pip install pandas mlxtend</code></pre>
-  <pre><code>import pandas as pd
-from mlxtend.preprocessing import TransactionEncoder
-from mlxtend.frequent_patterns import apriori, association_rules
-
-data = [
-    ['Bread', 'Milk', 'Butter'],
-    ['Bread', 'Milk'],
-    ['Bread', 'Butter'],
-    ['Milk', 'Butter'],
-    ['Bread', 'Milk', 'Butter'],
-    ['Bread', 'Milk'],
-    ['Milk', 'Butter'],
-    ['Bread', 'Milk', 'Butter']
-]
-
-te = TransactionEncoder()
-encoded = te.fit(data).transform(data)
-df = pd.DataFrame(encoded, columns=te.columns_)
-
-frequent = apriori(df, min_support=0.25, use_colnames=True)
-rules = association_rules(
-    frequent, metric='confidence', min_threshold=0.5
-)
-
-print("Frequent Itemsets:")
-print(frequent)
-print("\\nAssociation Rules:")
-print(rules[['antecedents', 'consequents',
-             'support', 'confidence', 'lift']])</code></pre>
-  <div class="rule-box">
-    <strong>Expected interpretation ✨</strong>
-    <p>The output lists frequent combinations and association rules. Values depend on the dataset and selected thresholds.</p>
-  </div>
+ </div>
 </section>
 
 <section>
-  <div class="section-top">
-    <div class="eyebrow">07 / BEYOND THE SUPERMARKET</div>
-    <h2>Where can we use it?</h2>
-  </div>
-  <div class="grid">
-    <div class="card"><div class="emoji">🛒</div><h3>Retail</h3><p>Product bundles and shelf planning.</p></div>
-    <div class="card"><div class="emoji">🎬</div><h3>Streaming</h3><p>Discover patterns in content watched together.</p></div>
-    <div class="card"><div class="emoji">💻</div><h3>E-commerce</h3><p>Recommend complementary products.</p></div>
-  </div>
-  <div class="card" style="margin-top:20px">
-    <h3>Important limitation</h3>
-    <p>Association does not prove causation. A strong rule does not mean one product causes someone to buy another. Results also depend on data quality, sample size and thresholds.</p>
-  </div>
+ <span class="eyebrow">03 · METHOD</span>
+ <h2>Steps used in this analysis</h2>
+ <div class="grid">
+  <div class="card"><h3>01. Load</h3>
+   <p>Load 150 samples and their four numerical measurements.</p></div>
+  <div class="card"><h3>02. Standardize</h3>
+   <p>Scale each feature to mean zero and unit variance.</p></div>
+  <div class="card"><h3>03. Transform</h3>
+   <p>Calculate the principal components and explained variance.</p></div>
+ </div>
 </section>
 
-<section style="text-align:center;background:#ffe783">
-  <div class="eyebrow">THE BIG TAKEAWAY 🌼</div>
-  <h2>Patterns become powerful when we understand them.</h2>
-  <p style="max-width:620px;margin:auto">Association Rule Learning turns transaction data into interpretable relationships that can support smarter decisions.</p>
-  <a class="btn" href="#explore">Try the lab again ↗</a>
+<section class="brown" id="python">
+ <span class="eyebrow">04 · PYTHON IMPLEMENTATION</span>
+ <h2>Reproduce the analysis in Python</h2>
+ <p>Install the required packages first using your terminal:</p>
+ <pre>pip install pandas numpy scikit-learn matplotlib</pre>
+
+ <div class="card">
+  <pre id="code"><code>from sklearn.datasets import load_iris
+from sklearn.preprocessing import StandardScaler
+from sklearn.decomposition import PCA
+import matplotlib.pyplot as plt
+
+iris = load_iris()
+X = StandardScaler().fit_transform(iris.data)
+
+pca = PCA(n_components=2)
+X_pca = pca.fit_transform(X)
+
+print("Dataset shape:", iris.data.shape)
+print("PCA shape:", X_pca.shape)
+print("Explained variance:",
+      pca.explained_variance_ratio_.round(4))
+print("Total variance retained:",
+      round(pca.explained_variance_ratio_.sum()*100, 2), "%")
+
+for i, name in enumerate(iris.target_names):
+    mask = iris.target == i
+    plt.scatter(X_pca[mask, 0], X_pca[mask, 1],
+                label=name)
+
+plt.xlabel("Principal Component 1")
+plt.ylabel("Principal Component 2")
+plt.title("PCA of the Iris Dataset")
+plt.legend()
+plt.tight_layout()
+plt.show()</code></pre>
+  <button onclick="copyCode()">Copy Python Code 📋</button>
+  <p id="copyStatus" class="small"></p>
+ </div>
+</section>
+
+<section>
+ <div class="card pink" style="text-align:center;padding:30px">
+  <div class="bear">🧸☕🌷</div>
+  <h2>Analysis complete.</h2>
+  <p>The goal of PCA is to simplify the data while preserving
+  as much variation as possible.</p>
+  <a href="#home"><button>Back to top ↑</button></a>
+ </div>
 </section>
 
 <footer>
-  <div style="font-size:30px;color:#d95f91;font-weight:900">🎀 MarketMinds</div>
-  <p>Discover the connections hidden inside everyday transactions.</p>
-
-  <div style="max-width:650px;margin:30px auto;padding:25px;border:1px solid #f2bfd1;border-radius:18px;background:#fff7e4">
-    <div style="font-size:35px">🔗 🛒 📊</div>
-    <h2 style="color:#d95f91">Every transaction leaves a clue.</h2>
-    <p style="color:#796776;font-size:18px">Every pattern tells a story.</p>
-    <p>Association Rule Learning helps us discover what connects the items people choose — turning shopping baskets into useful insights.</p>
-  </div>
-
-  <a class="btn" href="https://your-site-name.netlify.app" target="_blank" rel="noopener noreferrer">Explore the Live Project ↗</a>
-
-  <p class="small">A Machine Learning Project · Association Rule Learning</p>
-  <p class="small">Built to explore the relationships between things we buy.</p>
-  <p class="small">© MarketMinds | Find the pattern. Understand the connection.</p>
-  <p class="small">Replace the placeholder Netlify URL with your deployed website address.</p>
+ <div style="font-size:28px">☕ 🎀 🍓</div>
+ <h3>PCA Café</h3>
+ <p>Principal Component Analysis · Iris Dataset</p>
+ <p class="small">A visual exploration of dimensionality reduction.</p>
 </footer>
 
 <script>
-const items = {
-  Bread:"🍞", Milk:"🥛", Butter:"🧈",
-  Eggs:"🥚", Coffee:"☕", Cookies:"🍪"
-};
+let irisData = null;
+let irisLabels = null;
+let irisNames = null;
+let standardized = null;
+let scores = null;
+let eigenvalues = null;
+let varianceRatios = null;
 
-const data = [
-  ["Bread","Milk","Butter"],
-  ["Bread","Milk"],
-  ["Bread","Butter"],
-  ["Milk","Butter"],
-  ["Bread","Milk","Butter"],
-  ["Bread","Milk"],
-  ["Milk","Butter"],
-  ["Bread","Milk","Butter"],
-  ["Eggs","Milk","Bread"],
-  ["Coffee","Cookies"],
-  ["Coffee","Milk","Cookies"],
-  ["Eggs","Bread"],
-  ["Bread","Milk","Butter"],
-  ["Coffee","Cookies","Milk"],
-  ["Eggs","Milk"]
-];
+const colors = ["#a76577","#718c68","#c99b65"];
 
-let selected = new Set(["Bread","Milk"]);
-const $ = id => document.getElementById(id);
-const pct = n => (n * 100).toFixed(1) + "%";
-const count = fn => data.filter(fn).length;
+async function loadData(){
+ const status = document.getElementById("dataStatus");
+ try{
+  const url = "https://raw.githubusercontent.com/mwaskom/seaborn-data/master/iris.csv";
+  const response = await fetch(url);
+  if(!response.ok) throw new Error("Dataset download failed");
+  const csv = await response.text();
+  const rows = csv.trim().split(/\r?\n/).slice(1);
+  const parsed = rows.map(row=>row.split(","));
 
-function containsAll(basket, products) {
-  return products.every(p => basket.includes(p));
-}
+  irisData = parsed.map(r=>r.slice(0,4).map(Number));
+  irisNames = parsed.map(r=>r[4]);
+  const unique = [...new Set(irisNames)];
+  irisLabels = irisNames.map(n=>unique.indexOf(n));
 
-function renderProducts() {
-  $("products").innerHTML = Object.keys(items).map(p =>
-    `<button class="product ${selected.has(p) ? "selected" : ""}"
-      onclick="toggleProduct('${p}')">
-      <span>${items[p]}</span>${p}
-    </button>`
-  ).join("");
-}
-
-function toggleProduct(p) {
-  if (selected.has(p)) selected.delete(p);
-  else selected.add(p);
-  renderProducts();
-}
-
-function renderTransactions() {
-  $("transactions").innerHTML = data.slice(0,7).map((basket,i) =>
-    `<div class="transaction"><strong>#${i+1}</strong> ${
-      basket.map(p => items[p] + " " + p).join(" · ")
-    }</div>`
-  ).join("") + `<p class="small">Showing 7 of ${data.length} sample baskets.</p>`;
-}
-
-function analyze() {
-  const chosen = [...selected];
-  if (!chosen.length) {
-    $("analysis").innerHTML = "<p>Please select at least one product.</p>";
-    return;
+  if(irisData.length!==150 || irisData.some(r=>r.some(v=>!Number.isFinite(v)))){
+   throw new Error("Dataset validation failed");
   }
-  const n = count(b => containsAll(b,chosen));
-  $("analysis").innerHTML = `
-    <div class="number">${n} / ${data.length}</div>
-    <p>Sample baskets contain all selected products.</p>
-    <div class="rule-box">
-      <strong>Joint support</strong>
-      <h2>${pct(n/data.length)}</h2>
-      <p>Share of transactions containing ${chosen.join(" + ")}.</p>
-    </div>
-    <p class="small">This describes the sample; it does not guarantee future purchases.</p>`;
+
+  standardized = standardize(irisData);
+  const result = calculatePCA(standardized);
+  scores = result.scores;
+  eigenvalues = result.eigenvalues;
+  varianceRatios = result.ratios;
+
+  document.getElementById("samples").textContent=irisData.length;
+  status.textContent="Real Iris dataset loaded successfully ✓";
+  updateAnalysis();
+ }catch(e){
+  status.textContent="Could not load data. Check your internet connection and reload.";
+  document.getElementById("plotNote").textContent=
+   "The live analysis requires access to the public Iris CSV dataset.";
+ }
 }
 
-function resetBasket() {
-  selected = new Set();
-  renderProducts();
-  analyze();
+function standardize(data){
+ const n=data.length, p=data[0].length;
+ const means=[], stds=[];
+ for(let j=0;j<p;j++){
+  const m=data.reduce((s,r)=>s+r[j],0)/n;
+  means.push(m);
+  const sd=Math.sqrt(data.reduce((s,r)=>s+(r[j]-m)**2,0)/(n-1));
+  stds.push(sd);
+ }
+ return data.map(r=>r.map((v,j)=>(v-means[j])/stds[j]));
 }
 
-function setupSelectors() {
-  const names = Object.keys(items);
-  ["antecedent","consequent"].forEach(id => {
-    $(id).innerHTML = names.map(p =>
-      `<option value="${p}">${items[p]} ${p}</option>`
-    ).join("");
+// Jacobi eigenvalue algorithm for a real symmetric matrix.
+function eigenSymmetric(matrix){
+ const n=matrix.length;
+ const a=matrix.map(r=>r.slice());
+ const v=Array.from({length:n},(_,i)=>
+  Array.from({length:n},(_,j)=>i===j?1:0));
+
+ for(let iter=0;iter<100*n*n;iter++){
+  let p=0,q=1,max=0;
+  for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){
+   if(Math.abs(a[i][j])>max){max=Math.abs(a[i][j]);p=i;q=j;}
+  }
+  if(max<1e-12)break;
+
+  const angle=.5*Math.atan2(2*a[p][q],a[q][q]-a[p][p]);
+  const c=Math.cos(angle),s=Math.sin(angle);
+  const app=c*c*a[p][p]-2*s*c*a[p][q]+s*s*a[q][q];
+  const aqq=s*s*a[p][p]+2*s*c*a[p][q]+c*c*a[q][q];
+
+  for(let k=0;k<n;k++){
+   if(k!==p && k!==q){
+    const akp=a[k][p],akq=a[k][q];
+    a[k][p]=a[p][k]=c*akp-s*akq;
+    a[k][q]=a[q][k]=s*akp+c*akq;
+   }
+  }
+  a[p][p]=app;a[q][q]=aqq;a[p][q]=a[q][p]=0;
+
+  for(let k=0;k<n;k++){
+   const vkp=v[k][p],vkq=v[k][q];
+   v[k][p]=c*vkp-s*vkq;
+   v[k][q]=s*vkp+c*vkq;
+  }
+ }
+ const order=Array.from({length:n},(_,i)=>i)
+  .sort((i,j)=>a[j][j]-a[i][i]);
+ return {
+  values:order.map(i=>a[i][i]),
+  vectors:order.map(i=>v.map(row=>row[i]))
+ };
+}
+
+function calculatePCA(X){
+ const n=X.length,p=X[0].length;
+ const cov=Array.from({length:p},()=>Array(p).fill(0));
+ for(let i=0;i<p;i++)for(let j=0;j<p;j++){
+  for(let r=0;r<n;r++)cov[i][j]+=X[r][i]*X[r][j];
+  cov[i][j]/=(n-1);
+ }
+ const eig=eigenSymmetric(cov);
+ const total=eig.values.reduce((a,b)=>a+b,0);
+ const ratios=eig.values.map(v=>v/total);
+ const projected=X.map(row=>eig.vectors.map(vec=>
+  row.reduce((sum,value,j)=>sum+value*vec[j],0)));
+ return {scores:projected,eigenvalues:eig.values,ratios};
+}
+
+function updateAnalysis(){
+ if(!scores)return;
+ const k=Number(document.getElementById("ncomp").value);
+ const retained=varianceRatios.slice(0,k).reduce((a,b)=>a+b,0);
+ document.getElementById("variance").textContent=(retained*100).toFixed(2)+"%";
+ document.getElementById("interpretation").textContent=
+  k+" component"+(k>1?"s":"")+" retain "+(retained*100).toFixed(2)+
+  "% of the total standardized data variance.";
+
+ const traces=[];
+ const names=["setosa","versicolor","virginica"];
+ for(let group=0;group<3;group++){
+  const ids=irisLabels.map((v,i)=>v===group?i:-1).filter(i=>i>=0);
+  traces.push({
+   x:ids.map(i=>scores[i][0]),
+   y:ids.map(i=>k>1?scores[i][1]:0),
+   mode:"markers",type:"scatter",name:names[group],
+   marker:{size:8,color:colors[group],opacity:.8},
+   text:ids.map(i=>names[group]),
+   hovertemplate:"PC1: %{x:.2f}<br>PC2: %{y:.2f}<extra>"+names[group]+"</extra>"
   });
-  $("antecedent").value = "Bread";
-  $("consequent").value = "Milk";
+ }
+ Plotly.react("plot",traces,{
+  paper_bgcolor:"#ffffff",plot_bgcolor:"#fff9f1",
+  margin:{l:55,r:20,t:20,b:55},
+  xaxis:{title:"Principal Component 1",gridcolor:"#eadbd5"},
+  yaxis:{title:k>1?"Principal Component 2":"PC2 (not displayed)",gridcolor:"#eadbd5"},
+  legend:{orientation:"h",y:-.2},
+  font:{color:"#533d38"}
+ },{responsive:true,displaylogo:false});
+
+ document.getElementById("plotNote").textContent=
+  "Each point is a real flower. Colours represent the three known Iris species. "+
+  (k===1?"PC1 is shown; the second axis is zero because only one component is retained.":
+  "PC1 and PC2 are plotted from the calculated PCA scores.");
+
+ const barTrace={
+  x:["PC1","PC2","PC3","PC4"],
+  y:varianceRatios.map(v=>v*100),
+  type:"bar",
+  marker:{color:colors[0]},
+  hovertemplate:"%{x}: %{y:.2f}%<extra></extra>"
+ };
+ Plotly.react("variancePlot",[barTrace],{
+  paper_bgcolor:"#ffffff",plot_bgcolor:"#fff9f1",
+  margin:{l:45,r:10,t:10,b:40},
+  yaxis:{title:"Variance explained (%)",gridcolor:"#eadbd5"},
+  font:{color:"#533d38"}
+ },{responsive:true,displaylogo:false});
 }
 
-function showRule() {
-  const a = $("antecedent").value;
-  const c = $("consequent").value;
+document.getElementById("ncomp").addEventListener("change",updateAnalysis);
 
-  if (a === c) {
-    $("ruleTitle").textContent = "Choose two different products";
-    $("ruleText").textContent = "The antecedent and consequent must be different.";
-    ["supportValue","confidenceValue","liftValue"].forEach(id => $(id).textContent = "—");
-    ["supportBar","confidenceBar","liftBar"].forEach(id => $(id).style.width = "0%");
-    $("ruleResult").textContent = "Select two different products to calculate the rule.";
-    return;
-  }
-
-  const nA = count(b => b.includes(a));
-  const nC = count(b => b.includes(c));
-  const nBoth = count(b => b.includes(a) && b.includes(c));
-  const support = nBoth / data.length;
-  const confidence = nA ? nBoth / nA : 0;
-  const lift = nC ? confidence / (nC / data.length) : 0;
-
-  $("ruleTitle").textContent = `${a} → ${c}`;
-  $("ruleText").textContent = `Among ${nA} baskets containing ${a}, ${nBoth} also contain ${c}.`;
-  $("supportValue").textContent = pct(support);
-  $("confidenceValue").textContent = pct(confidence);
-  $("liftValue").textContent = lift.toFixed(2);
-
-  $("supportBar").style.width = support * 100 + "%";
-  $("confidenceBar").style.width = confidence * 100 + "%";
-  $("liftBar").style.width = Math.min(lift / 2, 1) * 100 + "%";
-
-  const message = lift > 1.001
-    ? "Positive association in this sample: these products occur together more often than independence would suggest."
-    : lift < 0.999
-      ? "Negative association in this sample: these products occur together less often than independence would suggest."
-      : "These products are approximately independent in this sample.";
-
-  $("ruleResult").innerHTML = `<strong>Interpretation</strong><br>${message}
-    <br><span class="small">Lift bar is scaled from 0 to 2. Sample size: ${data.length} baskets.</span>`;
+function copyCode(){
+ const code=document.querySelector("#code code").innerText;
+ navigator.clipboard.writeText(code).then(()=>{
+  document.getElementById("copyStatus").textContent="Code copied successfully!";
+ }).catch(()=>{
+  document.getElementById("copyStatus").textContent="Select and copy the code manually.";
+ });
 }
-
-renderProducts();
-renderTransactions();
-setupSelectors();
-analyze();
-showRule();
+loadData();
 </script>
 </body>
 </html>

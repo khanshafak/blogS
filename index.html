@@ -4,290 +4,276 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>KNN — The Neighbourhood Lab</title>
-<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<title>Petal Logic | Decision Trees</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
 <style>
-:root{
- --bg:#f5f3e9;--ink:#202720;--green:#b7ed69;
- --sage:#dce8d6;--purple:#d9d0fa;--orange:#f2a36b;
- --card:#fffef8;--muted:#73796e;--line:#d9ddcf;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:'DM Sans',sans-serif;line-height:1.65}
-nav{position:sticky;top:0;z-index:10;background:#f5f3e9ed;backdrop-filter:blur(12px);padding:15px 6%;display:flex;justify-content:space-between;align-items:center;gap:15px;border-bottom:1px solid var(--line)}
-.logo{font:700 1.1rem 'Space Grotesk',sans-serif;letter-spacing:-1px}
-.logo span{background:var(--green);padding:4px 8px;border-radius:5px}
-nav a{color:var(--ink);text-decoration:none;font-size:.85rem;margin-left:13px}
-nav a:hover{color:#617e35}
-main{max-width:1080px;margin:auto;padding:0 22px}
-.hero{min-height:77vh;display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:30px;padding:55px 0}
-.eyebrow,.tag{font:500 .78rem 'DM Mono',monospace;text-transform:uppercase;letter-spacing:2px;color:#647b46}
-h1,h2,h3{font-family:'Space Grotesk',sans-serif;line-height:1.1}
-h1{font-size:clamp(3rem,7vw,5.8rem);letter-spacing:-4px;margin:20px 0}
-h1 em{font-style:normal;color:#647b46}
-h2{font-size:clamp(2rem,4vw,3.2rem);letter-spacing:-2px;margin:10px 0 18px}
-h3{font-size:1.25rem;margin:8px 0}
-p{margin-top:8px}
-.hero p{max-width:550px;font-size:1.05rem}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
-.chip{font: .75rem 'DM Mono',monospace;padding:7px 10px;border:1px solid var(--line);border-radius:5px}
-.chip:first-child{background:var(--green);border-color:var(--green)}
-.visual{background:#222b23;border-radius:20px;min-height:340px;padding:22px;color:white;position:relative;overflow:hidden}
-.visual-head{display:flex;justify-content:space-between;font: .72rem 'DM Mono',monospace;color:#c4d0bd}
-.live{color:var(--green)}
-.visual svg{width:100%;margin-top:22px}
-.visual-bottom{font: .75rem 'DM Mono',monospace;color:#c4d0bd;display:flex;justify-content:space-between}
-.blink{animation:blink 1s infinite}
-@keyframes blink{50%{opacity:.3}}
-section{padding:45px 0;scroll-margin-top:80px}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:22px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:23px}
-.card.green{background:var(--sage)}
-.card.purple{background:var(--purple)}
-.card.orange{background:#fbe8d9}
-.icon{font-size:2rem}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-top:22px}
-.step{padding:20px;border:1px solid var(--line);border-radius:13px;background:var(--card)}
-.num{font: .8rem 'DM Mono',monospace;background:var(--green);padding:5px 8px;display:inline-block;border-radius:4px}
-.demo{background:#222b23;color:#f5f3e9;border-radius:20px;padding:clamp(18px,4vw,30px);margin-top:22px}
-.controls{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:18px 0}
-select,button{font:inherit;padding:10px 13px;border-radius:7px;border:1px solid #7b8777;cursor:pointer}
-select{background:#303a31;color:white}
-button{background:var(--green);color:#202720;border-color:var(--green);font-weight:700}
-button:hover{filter:brightness(.95);transform:translateY(-1px)}
-.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:.85rem;margin:12px 0}
-.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}
-.plot{background:#fdfcf6;border-radius:12px;padding:8px}
-.plot svg{display:block;width:100%;height:auto}
-.result{background:#303a31;padding:15px;border-radius:10px;margin-top:14px;border:1px solid #596654}
-.note{font-size:.85rem;color:#9ca99a}
-.code{background:#202720;color:#e5eedf;padding:22px;border-radius:14px;overflow:auto;font:.84rem/1.7 'DM Mono',monospace;white-space:pre}
-.memes{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:22px}
-.meme{border:1px solid var(--line);background:var(--card);border-radius:15px;padding:22px;text-align:left}
-.meme:nth-child(2){background:var(--sage)}
-.meme:nth-child(3){background:var(--purple)}
-.meme .big{font-size:2.5rem}
-.meme .label{font:.7rem 'DM Mono',monospace;color:var(--muted)}
-.meme strong{color:#526e39}
-.finale{margin:35px 0 65px;background:var(--green);padding:clamp(25px,5vw,50px);border-radius:20px;position:relative;overflow:hidden}
-.finale:after{content:"KNN";position:absolute;right:-5px;bottom:-65px;font:700 10rem 'Space Grotesk',sans-serif;color:#ffffff25;pointer-events:none}
-.finale h2{max-width:650px}
-.quote{font:600 1.4rem 'Space Grotesk',sans-serif;max-width:650px}
-.reveal{display:none;background:#f5f3e9;padding:20px;border-radius:12px;max-width:520px;margin-top:20px;position:relative;z-index:1}
-.reveal.show{display:block;animation:pop .3s ease}
-@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
-footer{text-align:center;padding:0 15px 30px;font:.75rem 'DM Mono',monospace;color:var(--muted)}
-@media(max-width:720px){
- nav{flex-direction:column;align-items:flex-start}
- nav a{margin:0 10px 0 0}
- .hero{grid-template-columns:1fr;padding-top:40px}
- h1{letter-spacing:-2px}
- .grid,.steps,.memes{grid-template-columns:1fr}
- .visual{min-height:300px}
-}
+:root{--bg:#fffaf4;--pink:#f4dfe7;--rose:#b46c87;--sage:#e3eddf;--green:#52745c;--ink:#37342f;--muted:#817970;--white:#fffefa}
+*{box-sizing:border-box;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.8 'DM Sans',sans-serif;overflow-x:hidden}
+header{position:sticky;top:0;z-index:5;background:#fffaf4ed;backdrop-filter:blur(10px);border-bottom:1px solid #eee3da;padding:13px 6%;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{font:25px 'Playfair Display',serif}.brand span{color:var(--rose)}
+nav{display:flex;gap:14px;flex-wrap:wrap}nav a{font-size:12px;color:var(--ink);text-decoration:none}
+nav a:hover{color:var(--rose)}
+main{max-width:1000px;margin:auto;padding:25px 18px}
+.hero{padding:clamp(25px,6vw,55px);border-radius:25px;border:1px solid #eaded5;background:linear-gradient(125deg,#f4dfe7,#fff0dc,#e3eddf);display:grid;grid-template-columns:1.4fr .6fr;align-items:center;gap:20px}
+.kicker{font-size:11px;letter-spacing:2px;color:var(--green)}
+h1{font:clamp(43px,7vw,70px)/1.08 'Playfair Display',serif;letter-spacing:-2px;margin:15px 0}
+h1 em{font-style:normal;color:var(--rose)}
+h2{font:27px 'Playfair Display',serif;margin:0}h3{font-size:16px;margin-bottom:4px}
+p{color:#655e58}
+.doodle{text-align:center;font-size:67px}.doodle small{display:block;font:20px 'Patrick Hand',cursive;color:var(--green)}
+.btn{border:0;border-radius:25px;padding:10px 17px;background:var(--green);color:white;text-decoration:none;font:13px 'DM Sans',sans-serif;cursor:pointer;display:inline-block}
+.chips{display:flex;gap:9px;overflow:auto;padding:18px 0}.chips a{white-space:nowrap;background:white;border:1px solid #eee3da;border-radius:22px;padding:7px 13px;text-decoration:none;color:var(--ink);font-size:12px}
+.card{background:var(--white);border:1px solid #eee3da;border-radius:20px;padding:24px;margin-bottom:17px;box-shadow:0 7px 22px #59483e08;scroll-margin-top:90px}
+.heading{display:flex;align-items:center;gap:11px;margin-bottom:8px}.num{background:var(--pink);color:#914e69;padding:5px 10px;border-radius:10px;font-size:12px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:12px}.note{padding:15px;background:var(--sage);border-radius:14px}.note.pink{background:#fae8ed}
+.formula{text-align:center;background:#f8e8ed;border-radius:14px;padding:18px;font:29px 'Playfair Display',serif;margin:15px 0}
+.formula small{display:block;font:12px 'DM Sans',sans-serif;color:var(--muted)}
+.hand{font:21px 'Patrick Hand',cursive;color:var(--rose)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.stat{text-align:center;padding:13px 4px;background:#f8e8ed;border-radius:13px}.stat strong{display:block;font:28px 'Playfair Display',serif;color:var(--rose)}.stat span{font-size:12px}
+.tree{display:flex;flex-direction:column;align-items:center;gap:10px;padding:20px 0}
+.node{max-width:100%;min-width:210px;text-align:center;border:2px solid #d8e3d3;background:var(--sage);border-radius:14px;padding:10px 15px;transition:.35s}
+.node.active{border-color:var(--rose);background:var(--pink);box-shadow:0 0 0 5px #f4dfe777;transform:scale(1.04)}
+.node small{display:block;color:var(--muted);font-size:11px}
+.branch{display:flex;align-items:flex-start;justify-content:center;gap:22px;width:100%;position:relative}
+.branch .node{min-width:0;width:45%;max-width:240px}
+.arrow{font-size:12px;color:var(--green);font-weight:bold}
+#status{background:#fff0dc;border-radius:12px;padding:13px;text-align:center}
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+select,input[type=range]{accent-color:var(--rose)}
+label{display:block;font-size:13px;font-weight:bold;margin:12px 0 3px}
+canvas{display:block;width:100%;height:280px;border:1px solid #eee3da;border-radius:13px;background:white}
+pre{white-space:pre;overflow-x:auto;background:#292f2d;color:#f8f0e9;padding:18px;border-radius:14px;font:12px/1.8 monospace}
+.codehead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.small{font-size:12px;color:var(--muted)}
+.final{text-align:center;padding:35px 20px;border:1px dashed #d7a6b5;border-radius:22px;background:linear-gradient(120deg,#f4dfe7,#fff0dc,#e3eddf)}
+.quote{font:clamp(26px,4vw,38px)/1.4 'Patrick Hand',cursive;color:#9c5b73}
+footer{text-align:center;padding:23px;font:19px 'Patrick Hand',cursive;color:var(--muted)}
+.petal{position:fixed;top:-35px;z-index:99;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translate(var(--drift),110vh) rotate(700deg);opacity:.1}}
+@media(max-width:650px){header{flex-direction:column;align-items:flex-start}.hero{grid-template-columns:1fr}.doodle{font-size:48px}.split{grid-template-columns:1fr}.card{padding:18px}h1{letter-spacing:-1px}.branch{gap:8px}.node{min-width:0}}
 </style>
 </head>
 <body>
-<nav>
- <div class="logo">THE <span>NEIGHBOURHOOD</span> LAB.</div>
- <div>
-  <a href="#intro">Intro</a><a href="#how">Logic</a>
-  <a href="#demo">Playground</a><a href="#python">Python</a><a href="#memes">Memes</a>
- </div>
-</nav>
-
-<main>
-<header class="hero" id="intro">
- <div>
-  <div class="eyebrow">ML FIELD NOTES / 001</div>
-  <h1>Meet your<br><em>nearest</em><br>neighbours.</h1>
-  <p>KNN is the algorithm that looks around before making a decision. No complicated model-building drama: just data points, distance, and a little democracy.</p>
-  <div class="chips"><span class="chip">SUPERVISED LEARNING</span><span class="chip">CLASSIFICATION</span><span class="chip">REGRESSION</span></div>
- </div>
- <div class="visual">
-  <div class="visual-head"><span>LIVE DATA MAP</span><span class="live"><span class="blink">●</span> SYSTEM ONLINE</span></div>
-  <svg viewBox="0 0 360 245" aria-label="Animated data network">
-   <g stroke="#586b53" stroke-width="1">
-    <path d="M35 40L100 80L170 35L235 95L320 50 M45 170L100 80L145 195L235 95L300 180 M170 35L145 195L320 50 M45 170L235 95L300 180"/>
-   </g>
-   <g fill="#b7ed69">
-    <circle cx="35" cy="40" r="5"/><circle cx="100" cy="80" r="5"/><circle cx="170" cy="35" r="5"/><circle cx="145" cy="195" r="5"/>
-   </g>
-   <g fill="#d9d0fa">
-    <circle cx="235" cy="95" r="5"/><circle cx="320" cy="50" r="5"/><circle cx="300" cy="180" r="5"/><circle cx="45" cy="170" r="5"/>
-   </g>
-   <circle cx="190" cy="125" r="23" fill="#f2a36b" opacity=".2"/>
-   <circle cx="190" cy="125" r="8" fill="#f2a36b">
-    <animate attributeName="r" values="7;11;7" dur="2s" repeatCount="indefinite"/>
-   </circle>
-   <g stroke="#f2a36b" stroke-dasharray="4 4" stroke-width="1.5">
-    <path d="M190 125L145 195M190 125L235 95M190 125L100 80"/>
-   </g>
-   <text x="205" y="130" fill="#f2a36b" font-size="10">NEW POINT</text>
-  </svg>
-  <div class="visual-bottom"><span>POINTS: 08</span><span>K = 03</span><span>●●●<span style="color:#b7ed69">●</span></span></div>
- </div>
+<header>
+ <div class="brand">Petal <span>Logic</span> 🌷</div>
+ <nav><a href="#intro">Intro</a><a href="#works">How it works</a><a href="#uses">Uses</a><a href="#play">Tree playground</a><a href="#code">Python</a></nav>
 </header>
 
-<section>
- <div class="tag">01 / THE BASICS</div>
- <h2>What's the big idea?</h2>
- <p>K-Nearest Neighbours is a supervised machine-learning algorithm. For a new data point, it finds the <b>K closest examples</b> in the training data and uses them to make a prediction.</p>
- <div class="grid">
-  <article class="card green"><div class="icon">🗳️</div><h3>Classification</h3><p>Neighbours vote on a category. The majority class becomes the prediction.</p></article>
-  <article class="card purple"><div class="icon">🔢</div><h3>Regression</h3><p>Neighbours' numerical values can be averaged to predict a number.</p></article>
-  <article class="card orange"><div class="icon">📏</div><h3>Distance is key</h3><p>KNN often uses Euclidean distance. Scaling features helps when their ranges differ.</p></article>
+<main>
+<section class="hero">
+ <div>
+  <div class="kicker">A LITTLE MACHINE LEARNING JOURNAL · 03</div>
+  <h1>Decision<br><em>Trees.</em> ♡</h1>
+  <p>What if a machine learned by asking a series of little questions? Follow the branches, discover flower species, and watch a decision tree think.</p>
+  <a class="btn" href="#intro">Let's grow some knowledge ↓</a>
+ </div>
+ <div class="doodle">🌳🌸<small>every answer starts with a question</small></div>
+</section>
+
+<div class="chips">
+ <a href="#intro">🌷 Introduction</a><a href="#works">✿ How it works</a><a href="#uses">☁ Uses</a><a href="#play">🌼 Auto tree</a><a href="#code">⌘ Real data + code</a>
+</div>
+
+<section class="card" id="intro">
+ <div class="heading"><span class="num">01</span><h2>What is a Decision Tree?</h2></div>
+ <p>A Decision Tree is a supervised machine learning algorithm that learns simple decision rules from data. It can classify items into categories or predict numerical values.</p>
+ <div class="formula">Question → Branch → Answer<small>Follow the conditions until you reach a final prediction, called a leaf.</small></div>
+ <div class="split">
+  <div class="note"><h3>🌱 Classification</h3><p>Predict a category, such as the species of a flower.</p></div>
+  <div class="note pink"><h3>🌷 Regression</h3><p>Predict a number, such as a house price.</p></div>
+ </div>
+ <p class="hand">Think of it like a flowchart that learns its questions from examples.</p>
+</section>
+
+<section class="card" id="works">
+ <div class="heading"><span class="num">02</span><h2>How does it work?</h2></div>
+ <div class="split">
+  <div class="note"><h3>01 · Learn</h3><p>The model studies labelled examples and searches for useful feature-based splits.</p></div>
+  <div class="note pink"><h3>02 · Split</h3><p>Each question sends an observation down a branch, such as petal width ≤ a threshold.</p></div>
+  <div class="note pink"><h3>03 · Repeat</h3><p>More questions divide the data into smaller groups.</p></div>
+  <div class="note"><h3>04 · Predict</h3><p>The final leaf gives the predicted class or numerical value.</p></div>
+ </div>
+ <p>The tree learns its decision rules during training. Limiting its depth can help prevent it from memorizing the training data.</p>
+</section>
+
+<section class="card" id="uses">
+ <div class="heading"><span class="num">03</span><h2>Where is it used?</h2></div>
+ <div class="split">
+  <div class="note"><h3>🌼 Plant classification</h3><p>Classify flower species using measurements.</p></div>
+  <div class="note pink"><h3>🛍️ Business</h3><p>Explore customer groups and outcomes.</p></div>
+  <div class="note pink"><h3>🏡 Property</h3><p>Estimate property values with a regression tree.</p></div>
+  <div class="note"><h3>📊 Research</h3><p>Learn readable decision rules from datasets.</p></div>
  </div>
 </section>
 
-<section id="how">
- <div class="tag">02 / THE ALGORITHM</div>
- <h2>Three steps. No magic.</h2>
- <div class="steps">
-  <article class="step"><span class="num">STEP 01</span><h3>Pick K</h3><p>Choose how many nearby examples to check, like K = 3 or K = 5.</p></article>
-  <article class="step"><span class="num">STEP 02</span><h3>Find distance</h3><p>Calculate how far the new point is from training examples.</p></article>
-  <article class="step"><span class="num">STEP 03</span><h3>Take a vote</h3><p>Use the majority label—or average the values—to make a prediction.</p></article>
+<section class="card" id="play">
+ <div class="heading"><span class="num">04</span><h2>The tree is thinking… 🌷</h2></div>
+ <p>This little flower classifier runs automatically. It cycles through example petal measurements and highlights the path through a simplified decision tree. No clicking required!</p>
+ <div class="stats">
+  <div class="stat"><strong id="sample">01</strong><span>Flower sample</span></div>
+  <div class="stat"><strong id="width">0.2</strong><span>Petal width (cm)</span></div>
+  <div class="stat"><strong id="species">Setosa</strong><span>Predicted species</span></div>
  </div>
- <div class="grid">
-  <article class="card"><h3>🎧 Recommendations</h3><p>Find similar users, songs, or items.</p></article>
-  <article class="card"><h3>🧩 Pattern recognition</h3><p>Compare new examples with labelled data.</p></article>
-  <article class="card"><h3>📚 Classification tasks</h3><p>Classify flowers using sepal and petal measurements.</p></article>
- </div>
-</section>
-
-<section id="demo">
- <div class="tag">03 / INTERACTIVE PLAYGROUND</div>
- <h2>Be the algorithm.</h2>
- <p>Change K and move the mystery point. Its closest labelled neighbours vote on the result. The points below are made up for this demonstration.</p>
- <div class="demo">
-  <div class="controls">
-   <label for="k">K = </label>
-   <select id="k"><option>1</option><option selected>3</option><option>5</option><option>7</option></select>
-   <label for="position">New point:</label>
-   <select id="position"><option value="0">Left</option><option value="1" selected>Middle</option><option value="2">Right</option></select>
-   <button id="predict">RUN PREDICTION ↗</button>
+ <div class="tree">
+  <div class="node" id="root"><b>🌱 Petal width ≤ 0.8 cm?</b><small>Start here · root node</small></div>
+  <div class="branch">
+   <div><div class="arrow">YES ↓</div><div class="node" id="setosa">🌸 Setosa<small>Leaf · prediction</small></div></div>
+   <div><div class="arrow">NO ↓</div><div class="node" id="second">Petal width ≤ 1.75 cm?<small>Ask another question</small></div></div>
   </div>
-  <div class="legend"><span><i class="dot" style="background:#a85f77"></i>Group A</span><span><i class="dot" style="background:#63835f"></i>Group B</span><span><i class="dot" style="background:#f2a36b"></i>New point</span></div>
-  <div class="plot">
-   <svg id="plot" viewBox="0 0 600 250" aria-label="KNN interactive chart">
-    <g stroke="#e5e5dc"><path d="M30 25H580 M30 65H580 M30 105H580 M30 145H580 M30 185H580 M30 225H580"/><path d="M80 15V230 M160 15V230 M240 15V230 M320 15V230 M400 15V230 M480 15V230 M560 15V230"/></g>
-    <g id="points"></g><g id="lines"></g>
-    <circle id="mystery" cx="320" cy="125" r="9" fill="#f2a36b" stroke="#fff" stroke-width="3"/>
-    <text id="label" x="333" y="120" fill="#a56332" font-size="12" font-weight="bold">NEW</text>
-    <text x="35" y="244" fill="#777" font-size="11">FEATURE 1 →</text>
-   </svg>
+  <div class="branch">
+   <div><div class="node" id="versicolor">🌷 Versicolor<small>Leaf · prediction</small></div></div>
+   <div><div class="node" id="virginica">🌺 Virginica<small>Leaf · prediction</small></div></div>
   </div>
-  <div class="result" id="result" aria-live="polite"></div>
  </div>
+ <div id="status">Preparing the next flower… 🌼</div>
+ <p class="small">The animation uses simplified illustrative rules to teach the idea. The Python model below is trained separately on the real Iris dataset; its learned rules may differ.</p>
+ <div class="controls"><button class="btn" id="pause">Pause animation</button><button class="btn" id="again">Restart</button></div>
+ <p class="hand">Every flower finds its own path. ♡</p>
 </section>
 
-<section id="python">
- <div class="tag">04 / REAL DATA + PYTHON</div>
- <h2>Train a real KNN model.</h2>
- <p>The Iris dataset in scikit-learn contains <b>150 samples, four numerical features, and three flower species</b>. The pipeline scales the features and trains KNN with five neighbours.</p>
- <pre class="code"><code># Install: py -m pip install scikit-learn
+<section class="card">
+ <div class="heading"><span class="num">05</span><h2>Watch the flower measurements</h2></div>
+ <p>These example points show how petal width varies across Iris species. The chart is illustrative; the Python model uses the actual dataset.</p>
+ <canvas id="chart" width="760" height="300"></canvas>
+ <div class="small">X-axis: sample order · Y-axis: petal width (cm)</div>
+</section>
 
-from sklearn.datasets import load_iris
+<section class="card" id="code">
+ <div class="heading"><span class="num">06</span><h2>Real dataset + Python code</h2></div>
+ <p>The real Iris dataset contains <b>150 flower samples</b>, four numerical features, and three species: Setosa, Versicolor, and Virginica. We'll train a Decision Tree classifier and measure its test accuracy.</p>
+ <div class="stats">
+  <div class="stat"><strong>150</strong><span>Samples</span></div>
+  <div class="stat"><strong>4</strong><span>Features</span></div>
+  <div class="stat"><strong>3</strong><span>Species</span></div>
+ </div>
+ <p><a href="https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_iris.html" target="_blank" rel="noopener">Official Iris dataset documentation ↗</a></p>
+ <div class="codehead"><span class="hand">Let's train a real tree ✿</span><button class="btn" onclick="copyCode()">Copy Python code</button></div>
+<pre><code id="python">from sklearn.datasets import load_iris
 from sklearn.model_selection import train_test_split
-from sklearn.preprocessing import StandardScaler
-from sklearn.pipeline import make_pipeline
-from sklearn.neighbors import KNeighborsClassifier
+from sklearn.tree import DecisionTreeClassifier, plot_tree
 from sklearn.metrics import accuracy_score
+import matplotlib.pyplot as plt
 
 iris = load_iris()
+X, y = iris.data, iris.target
+
 X_train, X_test, y_train, y_test = train_test_split(
-    iris.data, iris.target, test_size=0.2,
-    random_state=42, stratify=iris.target
+    X, y, test_size=0.2, random_state=42, stratify=y
 )
 
-model = make_pipeline(
-    StandardScaler(),
-    KNeighborsClassifier(n_neighbors=5)
-)
+model = DecisionTreeClassifier(max_depth=3, random_state=42)
 model.fit(X_train, y_train)
+
 pred = model.predict(X_test)
+print("Total samples:", len(y))
+print("Features:", X.shape[1])
+print("Test accuracy:", round(accuracy_score(y_test, pred), 3))
 
-print("Samples:", len(iris.data))
-print("Features:", len(iris.feature_names))
-print("Accuracy:", round(accuracy_score(y_test, pred), 3))
-print("Example:", iris.target_names[model.predict([iris.data[0]])[0]])</code></pre>
- <article class="card green" style="margin-top:16px">
-  <h3>Field note 📝</h3>
-  <p>KNN is simple and intuitive, but predictions can become slower on large datasets. The choice of K and feature scaling can affect performance.</p>
- </article>
+plot_tree(model, feature_names=iris.feature_names,
+          class_names=iris.target_names, filled=True, rounded=True)
+plt.tight_layout()
+plt.show()</code></pre>
+ <div class="split">
+  <div class="note"><h3>🌷 Test accuracy</h3><p>Shows the fraction of test examples classified correctly. The value is calculated when you run the code.</p></div>
+  <div class="note pink"><h3>🌼 Tree diagram</h3><p>Python displays the actual trained tree, including its feature questions and predicted classes.</p></div>
+ </div>
+ <p class="small">Install the libraries if needed: <code>py -m pip install scikit-learn matplotlib</code>. The chart window appears after the model trains.</p>
 </section>
 
-<section id="memes">
- <div class="tag">05 / PEER-REVIEWED NONSENSE</div>
- <h2>KNN has entered the group chat.</h2>
- <div class="memes">
-  <article class="meme"><div class="label">MEME_001.PNG</div><div class="big">🧍‍♀️👯‍♀️</div><h3>Life decisions</h3><p>Me choosing what to do with my life.</p><p><strong>KNN:</strong> “Pehle neighbours se pooch ke aati hoon.” 💀</p></article>
-  <article class="meme"><div class="label">MEME_002.PNG</div><div class="big">🗳️📊</div><h3>Majority wins</h3><p>Four neighbours: “YES.”</p><p>One neighbour: “NO.”</p><p><strong>KNN:</strong> “Democracy, bestie.” 😂</p></article>
-  <article class="meme"><div class="label">MEME_003.PNG</div><div class="big">🤓💻</div><h3>Choosing K</h3><p>Teacher: “Why K = 5?”</p><p>Me: “It looked emotionally stable, ma'am.” 🥹</p></article>
- </div>
+<section class="final">
+ <div style="font-size:37px">🌸 🌷 🌼</div>
+ <div class="quote">“Life is a garden of choices.<br>Keep growing through every branch.”</div>
+ <p>One question at a time, one new concept at a time. You're growing your own forest of knowledge.</p>
+ <div class="hand">Keep blooming, little data scientist. ♡</div><br>
+ <button class="btn" onclick="shower(55)">A little flower shower ✿</button>
 </section>
-
-<div class="finale">
- <div class="tag">SYSTEM MESSAGE / END</div>
- <h2>Congratulations. You have neighbours now.</h2>
- <p>KNN finds the closest examples, checks the votes, and makes a prediction.</p>
- <p class="quote">“I don't need a life coach. I need a better K.”</p>
- <button id="memeButton">SCAN FOR MY BESTIE ↗</button>
- <div class="reveal" id="reveal">
-  <div style="font-size:2.5rem">🫂📡🫂</div>
-  <h3>BESTIE DETECTED.</h3>
-  <p>They also have 47 tabs open, zero motivation, and are asking the group chat what to eat.</p>
-  <b>Match score: emotionally 100%. Scientifically… don't cite this.</b>
- </div>
-</div>
 </main>
-<footer>THE NEIGHBOURHOOD LAB. · DATA IN, DRAMA OUT.</footer>
+<footer>Petal Logic · where every question helps knowledge grow ♡</footer>
 
 <script>
-const data=[
- [90,55,0],[125,88,0],[165,48,0],[180,115,0],[220,80,0],
- [245,150,0],[290,65,0],
- [350,55,1],[390,90,1],[430,45,1],[450,125,1],
- [485,75,1],[520,150,1],[375,165,1],[470,190,1]
-];
-const colors=['#a85f77','#63835f'];
-const points=document.getElementById('points');
-const lines=document.getElementById('lines');
-const mystery=document.getElementById('mystery');
-const label=document.getElementById('label');
-
-points.innerHTML=data.map(p=>
- `<circle cx="${p[0]}" cy="${p[1]}" r="6" fill="${colors[p[2]]}"/>`
-).join('');
-
-function predict(){
- const k=Number(document.getElementById('k').value);
- const side=Number(document.getElementById('position').value);
- const x=[235,320,405][side],y=[115,125,120][side];
- mystery.setAttribute('cx',x);mystery.setAttribute('cy',y);
- label.setAttribute('x',x+13);label.setAttribute('y',y-12);
- const near=data.map(p=>({
-  x:p[0],y:p[1],c:p[2],d:Math.hypot(p[0]-x,p[1]-y)
- })).sort((a,b)=>a.d-b.d).slice(0,k);
- const a=near.filter(p=>p.c===0).length;
- const b=near.filter(p=>p.c===1).length;
- const winner=a>=b?0:1;
- lines.innerHTML=near.map(p=>
-  `<line x1="${x}" y1="${y}" x2="${p.x}" y2="${p.y}" stroke="#f2a36b" stroke-width="2" stroke-dasharray="4 4"/>
-   <circle cx="${p.x}" cy="${p.y}" r="10" fill="none" stroke="#f2a36b" stroke-width="2"/>`
- ).join('');
- document.getElementById('result').innerHTML=
-  `<b>RESULT → ${winner===0?'GROUP A':'GROUP B'}</b><br>K = ${k} · Votes: ${a} for Group A, ${b} for Group B.<br><span class="note">Toy data only: this shows how nearest-neighbour voting works.</span>`;
+function shower(n=20){
+ const flowers=["🌸","🌷","🌼","✿","❀","💮"];
+ for(let i=0;i<n;i++){
+  const e=document.createElement("span");e.className="petal";
+  e.textContent=flowers[Math.floor(Math.random()*flowers.length)];
+  e.style.left=Math.random()*100+"vw";
+  e.style.fontSize=(14+Math.random()*17)+"px";
+  e.style.animationDuration=(3+Math.random()*3)+"s";
+  e.style.setProperty("--drift",(Math.random()*150-75)+"px");
+  document.body.appendChild(e);setTimeout(()=>e.remove(),6500);
+ }
 }
-document.getElementById('predict').addEventListener('click',predict);
-document.getElementById('k').addEventListener('change',predict);
-document.getElementById('position').addEventListener('change',predict);
-predict();
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener("click",()=>shower(16)));
 
-document.getElementById('memeButton').addEventListener('click',()=>{
- document.getElementById('reveal').classList.toggle('show');
-});
+const samples=[
+ [.2,"Setosa"],[.4,"Setosa"],[.7,"Setosa"],
+ [1.0,"Versicolor"],[1.2,"Versicolor"],[1.5,"Versicolor"],
+ [1.8,"Virginica"],[2.0,"Virginica"],[2.3,"Virginica"]
+];
+let i=0,paused=false,timer=null;
+const $=id=>document.getElementById(id);
+function animateTree(){
+ if(paused)return;
+ const [w,name]=samples[i%samples.length];
+ ["root","second","setosa","versicolor","virginica"].forEach(id=>$(id).classList.remove("active"));
+ $("sample").textContent=String(i%samples.length+1).padStart(2,"0");
+ $("width").textContent=w.toFixed(1);
+ $("species").textContent=name;
+ $("root").classList.add("active");
+ $("status").textContent=`Flower ${i%samples.length+1}: checking petal width ${w.toFixed(1)} cm…`;
+ shower(2);
+ setTimeout(()=>{
+  if(paused)return;
+  if(w<=.8){
+   $("setosa").classList.add("active");
+   $("status").textContent="Petal width ≤ 0.8 → YES → Setosa 🌸";
+  }else{
+   $("second").classList.add("active");
+   $("status").textContent="Petal width > 0.8 → asking the next question…";
+   setTimeout(()=>{
+    if(paused)return;
+    if(w<=1.75){
+     $("versicolor").classList.add("active");
+     $("status").textContent="Petal width ≤ 1.75 → YES → Versicolor 🌷";
+    }else{
+     $("virginica").classList.add("active");
+     $("status").textContent="Petal width > 1.75 → NO → Virginica 🌺";
+    }
+   },700);
+  }
+ },600);
+ i++;
+}
+function start(){clearInterval(timer);animateTree();timer=setInterval(animateTree,2600)}
+$("pause").onclick=()=>{
+ paused=!paused;$("pause").textContent=paused?"Resume animation":"Pause animation";
+ if(!paused)start();
+};
+$("again").onclick=()=>{i=0;paused=false;$("pause").textContent="Pause animation";start()};
+
+// Illustrative petal-width chart
+function chart(){
+ const c=$("chart"),ctx=c.getContext("2d"),w=c.width,h=c.height,p=40;
+ const values=samples.map(s=>s[0]);
+ const X=i=>p+i/(values.length-1)*(w-2*p);
+ const Y=v=>h-p-v/2.6*(h-2*p);
+ ctx.clearRect(0,0,w,h);ctx.strokeStyle="#eee3da";ctx.fillStyle="#817970";ctx.font="12px sans-serif";
+ for(let v=0;v<=2.5;v+=.5){
+  ctx.beginPath();ctx.moveTo(p,Y(v));ctx.lineTo(w-p,Y(v));ctx.stroke();
+  ctx.fillText(v.toFixed(1),5,Y(v)+4);
+ }
+ values.forEach((v,j)=>{
+  ctx.fillStyle=j<3?"#b46c87":j<6?"#78946f":"#d8a35c";
+  ctx.beginPath();ctx.arc(X(j),Y(v),6,0,Math.PI*2);ctx.fill();
+ });
+}
+function copyCode(){
+ navigator.clipboard.writeText($("python").innerText)
+ .then(()=>alert("Copied! Happy coding 🌷"))
+ .catch(()=>alert("Please select and copy the code manually."));
+}
+chart();start();
 </script>
 </body>
 </html>

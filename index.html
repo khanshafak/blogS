@@ -3,248 +3,312 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Bloom & Binary 🌷 | Logistic Regression</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Petal & Patterns | Linear Regression</title>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+
 <style>
-:root{--bg:#fffaf5;--pink:#f4dce5;--rose:#b96783;--sage:#e4eddf;--green:#526e59;--ink:#39342f;--muted:#817970;--white:#fffefa}
+:root {
+  --cream:#fffaf4;
+  --pink:#f2dce2;
+  --rose:#bd7189;
+  --sage:#e2eadf;
+  --green:#54715c;
+  --ink:#38342f;
+  --muted:#817971;
+  --white:#fffefa;
+}
 *{box-sizing:border-box;scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.8 'DM Sans',sans-serif;overflow-x:hidden}
-header{position:sticky;top:0;z-index:5;background:#fffaf4ed;backdrop-filter:blur(10px);padding:14px 6%;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-bottom:1px solid #eee2da}
-.brand{font:24px 'Playfair Display',serif}.brand span{color:var(--rose)}
-nav{display:flex;gap:14px;flex-wrap:wrap}
-nav a{font-size:12px;text-decoration:none;color:var(--ink)}
+body{margin:0;background:var(--cream);color:var(--ink);font:15px/1.8 'DM Sans',sans-serif}
+header{padding:16px 7%;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;border-bottom:1px solid #eee4da;background:#fffaf4ed;position:sticky;top:0;z-index:5;backdrop-filter:blur(10px)}
+.brand{font:24px 'Playfair Display',serif}
+.brand span{color:var(--rose)}
+nav{display:flex;gap:17px;flex-wrap:wrap}
+nav a{color:var(--ink);text-decoration:none;font-size:12px}
 nav a:hover{color:var(--rose)}
-main{max-width:1000px;margin:auto;padding:25px 18px}
-.hero{background:linear-gradient(125deg,#f5dfe6,#fff0dc,#e4eddf);padding:clamp(25px,6vw,55px);border-radius:25px;display:grid;grid-template-columns:1.4fr .6fr;align-items:center;gap:15px;border:1px solid #eadbd5}
-.kicker{font-size:11px;letter-spacing:2px;color:var(--green)}
-h1{font:clamp(43px,7vw,70px)/1.08 'Playfair Display',serif;letter-spacing:-2px;margin:16px 0}
+main{max-width:1000px;margin:auto;padding:28px 18px}
+.hero{background:linear-gradient(130deg,#f4e0e4,#fff1dc 65%,#e3ecdf);border-radius:25px;padding:clamp(25px,6vw,55px);display:grid;grid-template-columns:1.5fr .5fr;gap:20px;align-items:center;border:1px solid #eaded7}
+.tag{font-size:11px;letter-spacing:2px;color:var(--green);font-weight:bold}
+h1{font:clamp(42px,7vw,69px)/1.08 'Playfair Display',serif;letter-spacing:-2px;margin:16px 0}
 h1 em{font-style:normal;color:var(--rose)}
-h2{font:27px 'Playfair Display',serif;margin:0}
-h3{font-size:16px;margin-bottom:4px}
-p{color:#655e58}
-.hero p{font-size:16px}
-.doodle{text-align:center;font-size:67px}
+.hero p{max-width:500px;color:#625952;font-size:16px}
+.doodle{text-align:center;font-size:70px;transform:rotate(4deg)}
 .doodle small{display:block;font:20px 'Patrick Hand',cursive;color:var(--green)}
-.btn{display:inline-block;border:0;border-radius:24px;padding:10px 17px;background:var(--green);color:white;text-decoration:none;font:13px 'DM Sans',sans-serif;cursor:pointer}
-.chips{display:flex;gap:9px;overflow:auto;padding:18px 0}
-.chips a{white-space:nowrap;border:1px solid #eee2da;background:white;border-radius:22px;padding:7px 13px;text-decoration:none;color:var(--ink);font-size:12px}
-.card{background:var(--white);border:1px solid #eee3dc;border-radius:20px;padding:24px;margin-bottom:17px;box-shadow:0 7px 22px #56443d08;scroll-margin-top:90px}
-.heading{display:flex;align-items:center;gap:11px;margin-bottom:8px}
-.num{background:var(--pink);color:#914f68;padding:5px 10px;border-radius:10px;font-size:12px}
-.split{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.note{background:var(--sage);border-radius:14px;padding:15px}
-.note.pink{background:#fae8ed}
-.formula{background:#f8e8ec;padding:19px;border-radius:14px;text-align:center;font:30px 'Playfair Display',serif;margin:15px 0}
-.formula small{display:block;font:12px 'DM Sans',sans-serif;color:var(--muted)}
+.button{display:inline-block;margin-top:10px;padding:10px 18px;background:var(--green);color:white;border-radius:25px;text-decoration:none;font-size:13px}
+.navchips{display:flex;gap:10px;overflow:auto;padding:20px 0}
+.navchips a{background:white;border:1px solid #eee3db;padding:7px 14px;border-radius:20px;text-decoration:none;color:var(--ink);white-space:nowrap;font-size:12px}
+section{scroll-margin-top:90px}
+.card{background:var(--white);border:1px solid #eee4dc;border-radius:20px;padding:25px;margin-bottom:18px;box-shadow:0 8px 25px #5d493508}
+.heading{display:flex;gap:12px;align-items:center;margin-bottom:8px}
+.num{background:var(--pink);color:#8f5067;padding:5px 10px;border-radius:10px;font-size:12px}
+h2{font:27px 'Playfair Display',serif;margin:0}
+h3{font-size:16px;margin-bottom:5px}
+p{color:#655e58}
 .hand{font:21px 'Patrick Hand',cursive;color:var(--rose)}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
-.stat{text-align:center;background:#f8e8ec;border-radius:13px;padding:13px 4px}
-.stat strong{display:block;font:28px 'Playfair Display',serif;color:var(--rose)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.note{padding:16px;border-radius:14px;background:var(--sage)}
+.note.pink{background:#fae9ed}
+.formula{text-align:center;background:#f8e8eb;border-radius:15px;padding:20px;font:34px 'Playfair Display',serif;margin:15px 0}
+.formula small{display:block;font:12px 'DM Sans',sans-serif;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat{background:#f8e8eb;text-align:center;padding:15px 5px;border-radius:13px}
+.stat strong{display:block;font:30px 'Playfair Display',serif;color:#a75e78}
 .stat span{font-size:12px}
-canvas{display:block;width:100%;height:290px;border:1px solid #eee3dc;background:white;border-radius:13px}
-label{display:block;margin:12px 0 3px;font-size:13px;font-weight:bold}
+a{color:var(--green)}
+canvas{width:100%;height:300px;display:block;border:1px solid #eee4dc;border-radius:14px;background:#fff}
+label{display:block;margin:12px 0 2px;font-size:13px;font-weight:bold}
 input[type=range]{width:100%;accent-color:var(--rose)}
-.result{display:flex;justify-content:space-between;gap:10px;align-items:center;background:var(--sage);border-radius:13px;padding:13px 16px}
-.result strong{font:25px 'Playfair Display',serif;color:var(--green)}
-pre{white-space:pre;overflow-x:auto;background:#292f2d;color:#f8f0e9;padding:18px;border-radius:14px;font:12px/1.8 monospace}
-button{cursor:pointer}
-.codehead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.result{background:var(--sage);border-radius:12px;padding:12px 16px;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.result strong{font:26px 'Playfair Display',serif;color:var(--green)}
+button{border:0;background:var(--green);color:white;padding:10px 15px;border-radius:22px;cursor:pointer}
+pre{background:#292f2d;color:#f6f1e9;padding:20px;border-radius:14px;overflow-x:auto;font-size:12px;line-height:1.8}
+.code-top{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
 .small{font-size:12px;color:var(--muted)}
-.final{text-align:center;padding:35px 20px;background:linear-gradient(120deg,#f5dfe6,#fff0dc,#e4eddf);border-radius:22px;border:1px dashed #d8a5b4}
-.quote{font:clamp(26px,4vw,38px)/1.4 'Patrick Hand',cursive;color:#9c5b73}
-footer{text-align:center;padding:24px;font:19px 'Patrick Hand',cursive;color:var(--muted)}
-.petal{position:fixed;top:-35px;z-index:99;pointer-events:none;animation:fall linear forwards}
-@keyframes fall{to{transform:translate(var(--drift),110vh) rotate(700deg);opacity:.15}}
-@media(max-width:650px){header{align-items:flex-start;flex-direction:column}.hero{grid-template-columns:1fr}.doodle{font-size:48px}.split{grid-template-columns:1fr}.card{padding:18px}h1{letter-spacing:-1px}}
+.final{text-align:center;background:linear-gradient(120deg,#f4e0e4,#fff1dc,#e3ecdf);padding:35px 20px;border-radius:22px;border:1px dashed #d6aab5}
+.final .quote{font:clamp(26px,4vw,38px)/1.4 'Patrick Hand',cursive;color:#9f5c73}
+footer{text-align:center;padding:22px;font:19px 'Patrick Hand',cursive;color:var(--muted)}
+@media(max-width:650px){
+ header{flex-direction:column;align-items:flex-start}
+ .hero{grid-template-columns:1fr}
+ .doodle{font-size:50px}
+ .split{grid-template-columns:1fr}
+ .card{padding:19px}
+ h1{letter-spacing:-1px}
+}
 </style>
 </head>
+
 <body>
 <header>
- <div class="brand">Bloom <span>& Binary</span> 🌷</div>
- <nav>
-  <a href="#intro">Intro</a><a href="#works">How it works</a>
-  <a href="#uses">Uses</a><a href="#graph">Graph</a><a href="#code">Python</a>
- </nav>
+  <div class="brand">Petal <span>&</span> Patterns ♡</div>
+  <nav>
+    <a href="#intro">Introduction</a>
+    <a href="#works">What it does</a>
+    <a href="#uses">Uses</a>
+    <a href="#graph">Graph</a>
+    <a href="#code">Python code</a>
+  </nav>
 </header>
 
 <main>
 <section class="hero">
- <div>
-  <div class="kicker">THE LITTLE ML JOURNAL · CHAPTER 02</div>
-  <h1>Logistic<br><em>Regression.</em> ♡</h1>
-  <p>What if data could help us choose between two possibilities? Let's explore how a machine learns to classify, one probability at a time.</p>
-  <a class="btn" href="#intro">Come explore with me ↓</a>
- </div>
- <div class="doodle">🌼📊<small>tiny data, big discoveries</small></div>
+  <div>
+    <div class="tag">THE LITTLE MACHINE LEARNING JOURNAL · 01</div>
+    <h1>Linear<br><em>Regression.</em></h1>
+    <p>A tiny guide to understanding how machines learn patterns, draw a line, and make numerical predictions. Simple concepts, real data, and a little bit of magic. ✿</p>
+    <a class="button" href="#intro">Let's explore ↓</a>
+  </div>
+  <div class="doodle">🌷📈<small>learn one thing at a time</small></div>
 </section>
 
-<div class="chips">
- <a href="#intro">🌷 Introduction</a><a href="#works">✿ How it works</a>
- <a href="#uses">☁ Uses</a><a href="#graph">↗ Graph</a><a href="#code">⌘ Real data + code</a>
+<div class="navchips">
+  <a href="#intro">♡ The basics</a>
+  <a href="#works">✿ How it works</a>
+  <a href="#uses">☁ Where it's used</a>
+  <a href="#graph">↗ Try the graph</a>
+  <a href="#code">⌘ Real data + code</a>
 </div>
 
 <section class="card" id="intro">
- <div class="heading"><span class="num">01</span><h2>What is Logistic Regression?</h2></div>
- <p>Logistic Regression is a supervised machine learning algorithm used mainly for <b>classification</b>. It estimates the probability that an observation belongs to a class, such as yes/no or spam/not spam.</p>
- <div class="formula">p = 1 / (1 + e<sup>−z</sup>)<small>Sigmoid function · converts a score into a probability between 0 and 1</small></div>
- <div class="split">
-  <div class="note"><h3>🌱 Probability</h3><p>The model estimates how likely a class is, from 0 to 1.</p></div>
-  <div class="note pink"><h3>🌸 Class</h3><p>A threshold converts the probability into a predicted category.</p></div>
- </div>
- <p class="hand">It has “regression” in its name, but it's commonly used for classification!</p>
+  <div class="heading"><span class="num">01</span><h2>First, what is it?</h2></div>
+  <p>Linear Regression is a <b>supervised machine learning algorithm</b> used to predict a numerical value by finding a relationship between input data and an output.</p>
+  <div class="formula">
+    ŷ = b₀ + b₁x
+    <small>predicted value = intercept + slope × input</small>
+  </div>
+  <div class="split">
+    <div class="note">
+      <h3>🌱 Input (X)</h3>
+      <p>The information we give the model, such as house size or a measured feature.</p>
+    </div>
+    <div class="note pink">
+      <h3>🌷 Output (Y)</h3>
+      <p>The numerical value we want the model to predict, such as a house price.</p>
+    </div>
+  </div>
+  <p class="hand">Think of it as finding the line that best describes a pattern in the data.</p>
 </section>
 
 <section class="card" id="works">
- <div class="heading"><span class="num">02</span><h2>How does it work?</h2></div>
- <div class="split">
-  <div class="note"><h3>01 · Learn</h3><p>The algorithm studies examples with known class labels and learns a relationship between their features and labels.</p></div>
-  <div class="note pink"><h3>02 · Estimate</h3><p>It calculates a probability for the chosen class.</p></div>
-  <div class="note pink"><h3>03 · Decide</h3><p>A threshold, often 0.5, turns that probability into a class prediction.</p></div>
-  <div class="note"><h3>04 · Evaluate</h3><p>We compare predictions with true labels using metrics such as accuracy and precision.</p></div>
- </div>
- <p>For example, with a threshold of 0.5, a probability of 0.8 would be assigned to the positive class. The appropriate threshold depends on the problem.</p>
+  <div class="heading"><span class="num">02</span><h2>What does it do?</h2></div>
+  <p>It studies examples where the inputs and their actual outputs are already known. It learns a line that makes the prediction errors as small as possible using the least-squares method.</p>
+  <div class="split">
+    <div class="note">
+      <h3>01 · Learn</h3>
+      <p>The model examines training data and learns the line's slope and intercept.</p>
+    </div>
+    <div class="note pink">
+      <h3>02 · Predict</h3>
+      <p>It uses the learned line to estimate an output for new input data.</p>
+    </div>
+  </div>
+  <p><b>In simple words:</b> give it examples → it finds a pattern → it predicts a number.</p>
 </section>
 
 <section class="card" id="uses">
- <div class="heading"><span class="num">03</span><h2>Where is it used?</h2></div>
- <div class="split">
-  <div class="note"><h3>📧 Email filtering</h3><p>Classify messages as spam or not spam.</p></div>
-  <div class="note pink"><h3>🛍️ Customer analytics</h3><p>Estimate whether a customer may click or respond to an offer.</p></div>
-  <div class="note pink"><h3>🏦 Finance</h3><p>Help classify certain financial risks using suitable data.</p></div>
-  <div class="note"><h3>🔬 Research</h3><p>Model binary outcomes in carefully validated studies.</p></div>
- </div>
- <p class="small">Predictions depend on data quality and validation; high-stakes decisions need appropriate expert oversight.</p>
+  <div class="heading"><span class="num">03</span><h2>Where is it used?</h2></div>
+  <p>Linear Regression is useful when we want to understand relationships or predict a continuous numerical outcome.</p>
+  <div class="split">
+    <div class="note"><h3>🏡 House prices</h3><p>Estimate prices using features such as house size.</p></div>
+    <div class="note pink"><h3>🛍️ Sales</h3><p>Estimate sales from historical trends or advertising spend.</p></div>
+    <div class="note pink"><h3>🌦️ Environment</h3><p>Study trends in measurements over time.</p></div>
+    <div class="note"><h3>📊 Research</h3><p>Explore how one variable relates to another.</p></div>
+  </div>
+  <p class="hand">It's a useful starting point—not a perfect answer for every problem.</p>
 </section>
 
 <section class="card" id="graph">
- <div class="heading"><span class="num">04</span><h2>Play with the probability curve</h2></div>
- <p>This interactive sigmoid curve shows how changing the input score changes the estimated probability. Move the threshold and see how the predicted class changes.</p>
- <canvas id="chart" width="760" height="320"></canvas>
- <label for="score">Input score: <span id="scoreText">0</span></label>
- <input id="score" type="range" min="-6" max="6" step=".1" value="0">
- <label for="threshold">Classification threshold: <span id="thresholdText">0.50</span></label>
- <input id="threshold" type="range" min=".1" max=".9" step=".05" value=".5">
- <div class="result"><span>Estimated probability<br><small id="classText">Threshold: 0.50</small></span><strong id="prob">50.0%</strong></div>
- <p class="small">Illustration only. The curve uses a simple sigmoid and is not fitted to the real dataset below.</p>
+  <div class="heading"><span class="num">04</span><h2>See the line come alive</h2></div>
+  <p>Move the sliders to change the slope and intercept. The green line updates to show how the prediction changes.</p>
+  <canvas id="plot" width="760" height="320"></canvas>
+
+  <label for="slope">Slope: <span id="slopeText">1.5</span></label>
+  <input id="slope" type="range" min="-2" max="4" value="1.5" step="0.1">
+
+  <label for="intercept">Intercept: <span id="interceptText">2</span></label>
+  <input id="intercept" type="range" min="-5" max="10" value="2" step="0.5">
+
+  <label for="xvalue">Choose an input X: <span id="xText">5</span></label>
+  <input id="xvalue" type="range" min="0" max="10" value="5" step="0.5">
+
+  <div class="result">
+    <span>Predicted Y<br><small id="formulaText">ŷ = 2 + 1.5 × 5</small></span>
+    <strong id="predicted">9.50</strong>
+  </div>
+  <p class="small">Note: this graph is an interactive illustration of the formula, not the real dataset's measured values.</p>
 </section>
 
 <section class="card" id="code">
- <div class="heading"><span class="num">05</span><h2>Real dataset + Python 🌿</h2></div>
- <p>We will use scikit-learn's <b>Breast Cancer Wisconsin (Diagnostic)</b> dataset. It has 569 records, 30 numerical features, and two labels: benign and malignant. This is a standard educational dataset, not a medical diagnostic tool.</p>
- <div class="stats">
-  <div class="stat"><strong>569</strong><span>Records</span></div>
-  <div class="stat"><strong>30</strong><span>Features</span></div>
-  <div class="stat"><strong>2</strong><span>Classes</span></div>
- </div>
- <p>Our code trains Logistic Regression using all 30 features, standardizes the data inside a pipeline, and reports test accuracy. The model's predictions must not be used for actual medical decisions.</p>
- <p><a href="https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_breast_cancer.html" target="_blank" rel="noopener">Read the official dataset documentation ↗</a></p>
- <div class="codehead"><span class="hand">Let's train a little model ♡</span><button class="btn" onclick="copyCode()">Copy Python code</button></div>
-<pre><code id="python">from sklearn.datasets import load_breast_cancer
+  <div class="heading"><span class="num">05</span><h2>Real data, real Python ♡</h2></div>
+  <p>For this example, we use scikit-learn's <b>Diabetes dataset</b>, which contains 442 records and 10 input features. We select just one feature—BMI—to demonstrate simple linear regression.</p>
+  <div class="stats">
+    <div class="stat"><strong>442</strong><span>Records</span></div>
+    <div class="stat"><strong>10</strong><span>Input features</span></div>
+    <div class="stat"><strong>1</strong><span>Selected feature</span></div>
+  </div>
+  <p>The target is a numerical measure of disease progression one year after baseline. The input features are scaled by default, so the BMI values in this dataset are <b>not ordinary BMI units</b>. This is an educational dataset, not a medical prediction tool.</p>
+  <p><a href="https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_diabetes.html" target="_blank" rel="noopener">Read about the real dataset ↗</a></p>
+
+  <div class="code-top">
+    <span class="hand">A small model, one real dataset 🌿</span>
+    <button onclick="copyPython()">Copy code ♡</button>
+  </div>
+<pre><code id="pythonCode">from sklearn.datasets import load_diabetes
 from sklearn.model_selection import train_test_split
-from sklearn.pipeline import make_pipeline
-from sklearn.preprocessing import StandardScaler
-from sklearn.linear_model import LogisticRegression
-from sklearn.metrics import accuracy_score, confusion_matrix
+from sklearn.linear_model import LinearRegression
+from sklearn.metrics import mean_absolute_error, r2_score
 
-data = load_breast_cancer()
-X, y = data.data, data.target
+# Load the real dataset
+data = load_diabetes()
+X = data.data[:, [2]]  # BMI feature
+y = data.target
 
+# Split data into training and testing sets
 X_train, X_test, y_train, y_test = train_test_split(
-    X, y, test_size=0.2, random_state=42, stratify=y
+    X, y, test_size=0.2, random_state=42
 )
 
-model = make_pipeline(
-    StandardScaler(),
-    LogisticRegression(max_iter=5000)
-)
+# Train the model
+model = LinearRegression()
 model.fit(X_train, y_train)
+
+# Predict and evaluate
 pred = model.predict(X_test)
 
 print("Total records:", len(y))
-print("Features:", X.shape[1])
-print("Test accuracy:", round(accuracy_score(y_test, pred), 3))
-print("Confusion matrix:")
-print(confusion_matrix(y_test, pred))</code></pre>
- <div class="split">
-  <div class="note"><h3>🌷 Accuracy</h3><p>The fraction of test predictions that match the true labels.</p></div>
-  <div class="note pink"><h3>🌼 Confusion matrix</h3><p>Shows correct and incorrect predictions for each class.</p></div>
- </div>
- <p class="small">Install the required library if needed: <code>py -m pip install scikit-learn</code>. Actual metric values appear when you run the code.</p>
+print("MAE:", round(mean_absolute_error(y_test, pred), 2))
+print("R2 Score:", round(r2_score(y_test, pred), 2))</code></pre>
+
+  <div class="split">
+    <div class="note">
+      <h3>✿ MAE</h3>
+      <p>Mean Absolute Error: the average size of the prediction errors. Lower is generally better.</p>
+    </div>
+    <div class="note pink">
+      <h3>✿ R² Score</h3>
+      <p>Shows how well the model explains target variation. A test score can even be negative.</p>
+    </div>
+  </div>
+  <p class="small">To run: install scikit-learn with <code>py -m pip install scikit-learn</code>. The printed metric values come from running the code, rather than made-up sample results.</p>
 </section>
 
 <section class="final">
- <div style="font-size:36px">🌸 🌷 ✿</div>
- <div class="quote">“Bloom at your own pace.<br>Every little thing you learn counts.”</div>
- <p>You're not just learning algorithms — you're learning how to find meaning in data.</p>
- <div class="hand">Keep growing, little data scientist. ♡</div>
- <br><button class="btn" onclick="flowerShower(45)">Make it rain flowers 🌷</button>
+  <div style="font-size:34px">🌷 ☁️ ♡</div>
+  <div class="quote">“Little by little, a little becomes a lot.”</div>
+  <p>Keep being curious. Every new concept is another petal in your garden of knowledge.</p>
+  <div class="hand">Keep growing, one pattern at a time. ✿</div>
 </section>
 </main>
-<footer>Bloom & Binary · where curiosity blossoms ♡</footer>
+
+<footer>Petal & Patterns · a little corner for learning ♡</footer>
 
 <script>
-// Flower shower when navigation links are clicked
-function flowerShower(count=24){
- const flowers=["🌸","🌷","🌼","✿","❀","💮"];
- for(let i=0;i<count;i++){
-  const el=document.createElement("span");
-  el.className="petal";
-  el.textContent=flowers[Math.floor(Math.random()*flowers.length)];
-  el.style.left=Math.random()*100+"vw";
-  el.style.fontSize=(14+Math.random()*18)+"px";
-  el.style.animationDuration=(3+Math.random()*3)+"s";
-  el.style.setProperty("--drift",(Math.random()*160-80)+"px");
-  document.body.appendChild(el);
-  setTimeout(()=>el.remove(),6500);
- }
-}
-document.querySelectorAll('a[href^="#"]').forEach(a=>{
- a.addEventListener("click",()=>flowerShower(18));
-});
+const $ = id => document.getElementById(id);
 
-// Interactive sigmoid graph
-const $=id=>document.getElementById(id);
-function sigmoid(z){return 1/(1+Math.exp(-z))}
-function draw(){
- const c=$("chart"),ctx=c.getContext("2d"),w=c.width,h=c.height,p=42;
- const score=+$("score").value,threshold=+$("threshold").value;
- const prob=sigmoid(score);
- $("scoreText").textContent=score.toFixed(1);
- $("thresholdText").textContent=threshold.toFixed(2);
- $("prob").textContent=(prob*100).toFixed(1)+"%";
- $("classText").textContent=prob>=threshold?"Predicted class: positive":"Predicted class: negative";
+function drawGraph(){
+  const canvas = $("plot");
+  const ctx = canvas.getContext("2d");
+  const w = canvas.width, h = canvas.height, pad = 42;
+  const slope = Number($("slope").value);
+  const intercept = Number($("intercept").value);
+  const x = Number($("xvalue").value);
+  const y = intercept + slope*x;
 
- const X=x=>p+(x+6)/12*(w-2*p);
- const Y=y=>h-p-y*(h-2*p);
- ctx.clearRect(0,0,w,h);
- ctx.font="12px sans-serif";ctx.fillStyle="#817970";ctx.strokeStyle="#eee3dc";
- for(let x=-6;x<=6;x+=2){
-  ctx.beginPath();ctx.moveTo(X(x),p);ctx.lineTo(X(x),h-p);ctx.stroke();
-  ctx.fillText(x,X(x)-4,h-p+18);
- }
- for(let y=0;y<=1.001;y+=.25){
-  ctx.beginPath();ctx.moveTo(p,Y(y));ctx.lineTo(w-p,Y(y));ctx.stroke();
-  ctx.fillText(y.toFixed(2),3,Y(y)+4);
- }
- ctx.strokeStyle="#54715c";ctx.lineWidth=3;ctx.beginPath();
- for(let x=-6;x<=6;x+=.05){
-  if(x===-6)ctx.moveTo(X(x),Y(sigmoid(x)));
-  else ctx.lineTo(X(x),Y(sigmoid(x)));
- }
- ctx.stroke();
- ctx.setLineDash([6,5]);ctx.strokeStyle="#bd7189";ctx.lineWidth=2;
- ctx.beginPath();ctx.moveTo(p,Y(threshold));ctx.lineTo(w-p,Y(threshold));ctx.stroke();
- ctx.setLineDash([]);
- ctx.fillStyle="#bd7189";ctx.beginPath();ctx.arc(X(score),Y(prob),7,0,Math.PI*2);ctx.fill();
+  $("slopeText").textContent = slope.toFixed(1);
+  $("interceptText").textContent = intercept.toFixed(1);
+  $("xText").textContent = x.toFixed(1);
+  $("formulaText").textContent =
+    `ŷ = ${intercept.toFixed(1)} + ${slope.toFixed(1)} × ${x.toFixed(1)}`;
+  $("predicted").textContent = y.toFixed(2);
+
+  const yMin = -10, yMax = 45;
+  const px = n => pad + n/10*(w-2*pad);
+  const py = n => h-pad-(n-yMin)/(yMax-yMin)*(h-2*pad);
+
+  ctx.clearRect(0,0,w,h);
+  ctx.font = "12px sans-serif";
+  ctx.strokeStyle = "#eee4dc";
+  ctx.fillStyle = "#817971";
+
+  for(let i=0;i<=10;i+=2){
+    ctx.beginPath();ctx.moveTo(px(i),pad);
+    ctx.lineTo(px(i),h-pad);ctx.stroke();
+    ctx.fillText(i,px(i)-3,h-pad+18);
+  }
+  for(let v=-10;v<=40;v+=10){
+    ctx.beginPath();ctx.moveTo(pad,py(v));
+    ctx.lineTo(w-pad,py(v));ctx.stroke();
+    ctx.fillText(v,5,py(v)+4);
+  }
+
+  // Illustrative example points only
+  const points = [[1,4],[2,5],[3,7],[4,8],[6,10],[7,12],[8,14],[9,15]];
+  ctx.fillStyle = "#bd7189";
+  points.forEach(([a,b])=>{
+    ctx.beginPath();ctx.arc(px(a),py(b),5,0,Math.PI*2);ctx.fill();
+  });
+
+  ctx.strokeStyle = "#54715c";ctx.lineWidth = 3;ctx.beginPath();
+  for(let i=0;i<=10;i+=0.1){
+    if(i===0)ctx.moveTo(px(i),py(intercept+slope*i));
+    else ctx.lineTo(px(i),py(intercept+slope*i));
+  }
+  ctx.stroke();
+
+  if(y>=yMin && y<=yMax){
+    ctx.fillStyle="#bd7189";ctx.beginPath();
+    ctx.arc(px(x),py(y),7,0,Math.PI*2);ctx.fill();
+  }
 }
-["score","threshold"].forEach(id=>$(id).addEventListener("input",draw));
-function copyCode(){
- navigator.clipboard.writeText($("python").innerText)
- .then(()=>alert("Code copied! Happy coding 🌷"))
- .catch(()=>alert("Please select and copy the code manually."));
+["slope","intercept","xvalue"].forEach(id =>
+  $(id).addEventListener("input",drawGraph)
+);
+function copyPython(){
+  navigator.clipboard.writeText($("pythonCode").innerText)
+    .then(()=>alert("Python code copied! Happy learning ♡"))
+    .catch(()=>alert("Select the code and copy it manually."));
 }
-draw();
+drawGraph();
 </script>
 </body>
 </html>
